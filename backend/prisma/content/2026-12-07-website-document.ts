@@ -38,8 +38,8 @@ const PLACES: Record<string, string[]> = {
 const HYGIENE = { slug: 'hygiene-and-sanitation-promotion-atpc', cover: '/photos/field/hygiene-latrine.jpg', photo: '/photos/field/hygiene-group.jpg' };
 
 const TEAM_PHOTOS: Record<string, string> = {
-  'Drocelle MUKANEZA': '/photos/team/drocelle-mukaneza.png',
-  'Marie Yvonne INGABIRE': '/photos/team/marie-yvonne-ingabire.png',
+  'Drocelle MUKANEZA': '/photos/team/drocelle-mukaneza-portrait.png',
+  'Marie Yvonne INGABIRE': '/photos/team/marie-yvonne-ingabire-portrait.png',
   'Samson Sylvestre': '/photos/team/samson-sylvestre.png',
   'Claude NTIRENGANYA': '/photos/team/claude-ntirenganya.png',
   'Samson NKUNZWENIMANA': '/photos/team/samson-nkunzwenimana.png',

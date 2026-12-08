@@ -1,7 +1,8 @@
 /**
  * Asked for on 2026-12-07: every team photo with its background removed (transparent PNGs in
  * frontend/public/photos/team, shown on the site's light-blue circle), Marie Yvonne INGABIRE's photo
- * replaced by the one in "Photo Yvonne.docx", and Joseph UWIZEYE's photo added (WhatsApp photo).
+ * back to her passport photo from "Documents for website.docx" (2026-12-08: the photo in "Photo Yvonne.docx"
+ * is Drocelle MUKANEZA's), and Joseph UWIZEYE's photo added (WhatsApp photo).
  * Old photo paths are written to backups/2026-12-07-before-team-photo-cutouts.json first. Safe to re-run.
  * Run: npx tsx prisma/content/2026-12-07-team-photo-cutouts.ts
  */
@@ -11,8 +12,8 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 const prisma = new PrismaClient();
 
 const PHOTOS: Record<string, string> = {
-  'Drocelle MUKANEZA': '/photos/team/drocelle-mukaneza.png',
-  'Marie Yvonne INGABIRE': '/photos/team/marie-yvonne-ingabire.png',
+  'Drocelle MUKANEZA': '/photos/team/drocelle-mukaneza-portrait.png',
+  'Marie Yvonne INGABIRE': '/photos/team/marie-yvonne-ingabire-portrait.png',
   'Samson Sylvestre': '/photos/team/samson-sylvestre.png',
   'Claude NTIRENGANYA': '/photos/team/claude-ntirenganya.png',
   'Samson NKUNZWENIMANA': '/photos/team/samson-nkunzwenimana.png',
