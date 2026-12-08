@@ -6,7 +6,7 @@ import { Pin } from "@/components/site/icons";
 import { PageBanner } from "@/components/site/PageBanner";
 import { LocationMap } from "@/components/site/LocationMap";
 import { phoneNumbers } from "@/lib/format";
-import { getSite, getSiteImages } from "@/lib/server-api";
+import { getSite, getSiteImages, getWords } from "@/lib/server-api";
 import { picturesOr } from "@/lib/site-images";
 import { reveal } from "@/lib/reveal";
 
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 };
 
 
-const rowClass = "font-text mt-1.5 border-b border-white/20 pb-[18px] text-[13.5px] text-white/80";
+const rowClass = "font-text mt-1.5 border-b border-white/20 pb-[18px] text-[0.84375rem] text-white/80";
 const headClass = "mt-[18px] font-semibold";
 
 export default async function ContactPage() {
-  const [site, pics] = await Promise.all([getSite(), getSiteImages()]);
+  const [site, pics, w] = await Promise.all([getSite(), getSiteImages(), getWords()]);
   const socials = [
     { href: site.facebookUrl, label: "Facebook" },
     { href: site.twitterUrl, label: "X (Twitter)" },
@@ -30,22 +30,22 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageBanner title={"Contact\nUs"} subtitle={"We would\nlike to hear\nfrom you"} images={picturesOr(pics, "contact.header")} tone="dark" height={460} />
+      <PageBanner title={w["contact.header.title"]} subtitle={w["contact.header.subtitle"]} images={picturesOr(pics, "contact.header")} tone="dark" height={460} />
 
       <section className="bg-white">
         <div className="mx-auto flex max-w-[1172px] flex-wrap items-start gap-x-14 gap-y-10 px-4 py-[110px]">
-          <aside {...reveal(0, "left")} className="flex-[1_1_280px] bg-navy px-[25px] pb-[34px] pt-[30px] text-[14px] text-white md:flex-[0_1_312px]">
+          <aside {...reveal(0, "left")} className="flex-[1_1_280px] bg-navy px-[25px] pb-[34px] pt-[30px] text-[0.875rem] text-white md:flex-[0_1_312px]">
             {(site.address || site.location) && (
               <>
                 <p className="flex items-center gap-2.5 font-semibold">
-                  <Pin /> Our office
+                  <Pin /> {w["contact.details.office"]}
                 </p>
                 <p className={rowClass}>
                   {site.location && <span className="block font-semibold text-white">{site.location}</span>}
                   {site.address}
                   {site.latitude && site.longitude && (
                     <a href="#find-us" className="mt-1.5 block font-semibold text-[#90e0ef] hover:text-white">
-                      See us on the map
+                      {w["contact.details.map"]}
                     </a>
                   )}
                 </p>
@@ -53,7 +53,7 @@ export default async function ContactPage() {
             )}
             {site.phone && (
               <>
-                <p className={headClass}>Phone</p>
+                <p className={headClass}>{w["contact.details.phone"]}</p>
                 <p className={rowClass}>
                   {phoneNumbers(site.phone).map((n, i) => (
                     <span key={n.href}>
@@ -66,7 +66,7 @@ export default async function ContactPage() {
             )}
             {site.contactEmail && (
               <>
-                <p className={headClass}>Email</p>
+                <p className={headClass}>{w["contact.details.email"]}</p>
                 <p className={rowClass}>
                   <a href={`mailto:${site.contactEmail}`} className="hover:text-white">{site.contactEmail}</a>
                 </p>
@@ -74,8 +74,8 @@ export default async function ContactPage() {
             )}
             {socials.length > 0 && (
               <>
-                <p className={headClass}>Follow us</p>
-                <ul className="font-text mt-1.5 flex flex-wrap gap-x-3 text-[13.5px] text-white/80">
+                <p className={headClass}>{w["contact.details.follow"]}</p>
+                <ul className="font-text mt-1.5 flex flex-wrap gap-x-3 text-[0.84375rem] text-white/80">
                   {socials.map((s) => (
                     <li key={s.label}>
                       <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.label}</a>
@@ -85,12 +85,12 @@ export default async function ContactPage() {
               </>
             )}
             {!site.address && !site.phone && !site.contactEmail && socials.length === 0 && (
-              <p className="font-text text-[13.5px] text-white/80">Use the form to send us a message. We reply by email.</p>
+              <p className="font-text text-[0.84375rem] text-white/80">{w["contact.details.none"]}</p>
             )}
           </aside>
 
           <div className="min-w-0 flex-[1_1_560px]" {...reveal(1)}>
-            <Ruled>Send us a message</Ruled>
+            <Ruled>{w["contact.details.form"]}</Ruled>
             <ContactForm />
           </div>
         </div>
@@ -101,12 +101,11 @@ export default async function ContactPage() {
         <section id="find-us" aria-labelledby="find-us-heading" className="scroll-mt-4 border-t border-line bg-white">
           <div className="mx-auto max-w-[1172px] px-4 py-[90px]">
             <div {...reveal(0)}>
-              <h2 id="find-us-heading" className="font-display text-[32px] font-normal leading-[1.08] text-navy sm:text-[36px]">
-                Find us
+              <h2 id="find-us-heading" className="font-display text-[2rem] font-normal leading-[1.08] text-navy sm:text-[2.25rem]">
+                {w["contact.map.heading"]}
               </h2>
-              <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.6] text-muted">
-                Our office in Musanze, Northern Province. Use the map or Street View to see where we are, and get directions from where you
-                are.
+              <p className="mt-3 max-w-[60ch] text-[0.9375rem] leading-[1.6] text-muted">
+                {w["contact.map.text"]}
               </p>
             </div>
             <div className="mt-10" {...reveal(1)}>
@@ -128,16 +127,15 @@ export default async function ContactPage() {
         <span aria-hidden="true" className="absolute -left-24 -top-24 h-72 w-72 rounded-full border border-accent/15" />
         <div className="relative mx-auto flex max-w-[1172px] flex-wrap items-start gap-x-14 gap-y-8 px-4 py-[100px]">
           <div className="flex-[1_1_280px] md:flex-[0_1_312px]" {...reveal(0, "left")}>
-            <h2 id="comment-heading" className="font-display text-[32px] font-normal leading-[1.08] text-navy">
-              Tell us what you think about us
+            <h2 id="comment-heading" className="font-display text-[2rem] font-normal leading-[1.08] text-navy">
+              {w["contact.comment.heading"]}
             </h2>
-            <p className="mt-4 text-[14.5px] leading-[1.65] text-ink">
-              Has our work made a difference for you, your school or your community? Share a few words. After our team reads and approves
-              your comment, it appears with your name in “What people say” on our home page.
+            <p className="mt-4 text-[0.90625rem] leading-[1.65] text-ink">
+              {w["contact.comment.text"]}
             </p>
           </div>
           <div className="min-w-0 flex-[1_1_560px]" {...reveal(1)}>
-            <Ruled id="comment-form">Your comment</Ruled>
+            <Ruled id="comment-form">{w["contact.comment.form"]}</Ruled>
             <TestimonialForm />
           </div>
         </div>

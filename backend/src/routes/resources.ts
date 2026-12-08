@@ -112,35 +112,6 @@ export const partnersRouter = crudRouter({
   }),
 });
 
-/** "YYYY-MM-DD" from a date input, or empty for no date. */
-const formDate = z.preprocess(
-  (v) => (v === '' || v === undefined || v === null ? null : String(v).slice(0, 10)),
-  z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Enter a date such as 2014-01-07')
-    .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'Enter a real date')
-    .nullable(),
-);
-
-export const certificatesRouter = crudRouter({
-  delegate: prisma.certificate,
-  imageField: 'image',
-  orderBy: [{ sortOrder: 'asc' }, { issuedOn: 'desc' }, { createdAt: 'desc' }],
-  schema: z.object({
-    title: z.string().trim().min(1, 'Title is required').max(200),
-    kind: z.enum(['certificate', 'appreciation']).default('certificate'),
-    issuer: text(200),
-    issuedOn: formDate,
-    description: text(5000),
-    sortOrder: formInt.default(0),
-    isPublished: formBool.default(false),
-  }),
-  prepare: (data) => ({
-    ...data,
-    issuedOn: data.issuedOn ? new Date(`${data.issuedOn}T00:00:00Z`) : null,
-  }),
-});
-
 /** Pictures in the site's picture places (page-header sliders and single spots). */
 export const siteImagesRouter = crudRouter({
   delegate: prisma.siteImage,

@@ -22,7 +22,7 @@ export function HomeCard({
   ...rest
 }: { card: HomeCardContent; photo: React.ReactNode; preview?: boolean } & React.HTMLAttributes<HTMLDivElement>) {
   const { title, text, button, link } = card;
-  const buttonClass = "btn-primary mt-[22px] flex min-h-[41px] items-center gap-4 px-[26px] text-[14px] font-semibold";
+  const buttonClass = "btn-primary mt-[22px] flex min-h-[41px] items-center gap-4 px-[26px] text-[0.875rem] font-semibold";
   const buttonBody = (
     <>
       <Chevron /> {button || "Read more"}
@@ -31,8 +31,8 @@ export function HomeCard({
   return (
     <div className="flex max-w-full flex-[0_0_342px] flex-col bg-[rgba(2,62,125,.88)] p-5 text-white" {...rest}>
       {photo}
-      {title && <h2 className="mt-[22px] text-[18px] font-bold leading-[1.3]">{title}</h2>}
-      {text && <p className="font-text mt-2.5 whitespace-pre-line text-[15.5px] leading-[1.27]">{text}</p>}
+      {title && <h2 className="mt-[22px] text-[1.125rem] font-bold leading-[1.3]">{title}</h2>}
+      {text && <p className="font-text mt-2.5 whitespace-pre-line text-[0.96875rem] leading-[1.27]">{text}</p>}
       {link &&
         (preview ? (
           <span className={buttonClass}>{buttonBody}</span>

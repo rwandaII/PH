@@ -4,7 +4,7 @@ import { sendForm } from "@/lib/send-form";
 import { useState } from "react";
 import { Chevron } from "./icons";
 
-const labelClass = "text-[13px] font-semibold text-navy";
+const labelClass = "text-[0.8125rem] font-semibold text-navy";
 
 /**
  * "Tell us what you think about us" (Contact page). What people send waits for staff approval
@@ -35,11 +35,11 @@ export function TestimonialForm() {
   if (status === "sent") {
     return (
       <div role="status" className="mt-[30px] border border-[#dcdcdc] border-l-4 border-l-accent bg-white px-[22px] py-6">
-        <p className="text-[16px] font-semibold text-navy">Thank you for your comment</p>
-        <p className="mt-2 text-[14px] text-muted">
+        <p className="text-[1rem] font-semibold text-navy">Thank you for your comment</p>
+        <p className="mt-2 text-[0.875rem] text-muted">
           Our team will read it first. Once it is approved, it will appear with your name on our home page.
         </p>
-        <button type="button" className="mt-3.5 min-h-11 text-[12px] font-bold text-accent" onClick={() => setStatus("idle")}>
+        <button type="button" className="mt-3.5 min-h-11 text-[0.75rem] font-bold text-accent" onClick={() => setStatus("idle")}>
           Write another comment
         </button>
       </div>
@@ -63,7 +63,7 @@ export function TestimonialForm() {
           className="field"
         />
         {fieldErrors.name && (
-          <p id="t-name-error" className="mt-1 text-[13px] text-danger">
+          <p id="t-name-error" className="mt-1 text-[0.8125rem] text-danger">
             {fieldErrors.name}
           </p>
         )}
@@ -89,11 +89,11 @@ export function TestimonialForm() {
           className="field resize-y"
         />
         {fieldErrors.message ? (
-          <p id="t-message-error" className="mt-1 text-[13px] text-danger">
+          <p id="t-message-error" className="mt-1 text-[0.8125rem] text-danger">
             {fieldErrors.message}
           </p>
         ) : (
-          <p id="t-message-hint" className="mt-1 text-[12.5px] text-grey">
+          <p id="t-message-hint" className="mt-1 text-[0.78125rem] text-grey">
             Your comment and name appear on our home page after our team approves them.
           </p>
         )}
@@ -112,7 +112,7 @@ export function TestimonialForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="btn-primary inline-flex min-h-12 items-center gap-4 px-[30px] text-[14px] font-semibold disabled:opacity-60"
+          className="btn-primary inline-flex min-h-12 items-center gap-4 px-[30px] text-[0.875rem] font-semibold disabled:opacity-60"
         >
           <Chevron />
           {status === "sending" ? "Sending…" : "Send my comment"}

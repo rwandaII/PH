@@ -1,6 +1,5 @@
 import { PLACEHOLDER } from "@/lib/site-images";
 import { HeaderSlides } from "./HeaderSlides";
-import { TechLines } from "./TechLines";
 
 const OVERLAYS = {
   navy: "linear-gradient(90deg, rgba(1,58,99,.97) 0%, rgba(1,58,99,.88) 30%, rgba(3,72,120,.72) 60%, rgba(3,72,120,.62) 100%)",
@@ -36,10 +35,9 @@ export function PageBanner({
     <section className="relative flex items-center overflow-hidden bg-[#0b1c3d] text-white" style={{ minHeight: height }}>
       <HeaderSlides images={images.length > 0 ? images : [PLACEHOLDER]} controlsClassName="bottom-4 right-4 sm:right-8" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: OVERLAYS[tone] }} />
-      <TechLines />
       <div className="banner-in relative mx-auto w-full max-w-[1172px] px-4 py-16">
-        <h1 className="text-[44px] font-bold leading-[.92] tracking-[-0.035em] sm:text-[62px]">{lines(title)}</h1>
-        {subtitle && <p className="mt-3.5 text-[24px] font-semibold leading-[.95] tracking-[-0.02em]">{lines(subtitle)}</p>}
+        <h1 className="text-[2.75rem] font-bold leading-[.92] tracking-[-0.035em] sm:text-[3.875rem]">{lines(title)}</h1>
+        {subtitle && <p className="mt-3.5 text-[1.5rem] font-semibold leading-[.95] tracking-[-0.02em]">{lines(subtitle)}</p>}
       </div>
     </section>
   );

@@ -281,3 +281,13 @@ model PageView {
   @@index([day, visitor])
   @@map("page_views")
 }
+
+/// A word or sentence on the website that staff changed (Dashboard → Pages). Keys are listed in
+/// backend/src/lib/page-text.ts; a key with no row shows its original words.
+model PageText {
+  key       String   @id @db.VarChar(120)
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("page_text")
+}

@@ -11,14 +11,14 @@ const prisma = new PrismaClient();
 async function main() {
   const card = {
     featureImage: '/photos/field/school-welcome-2.jpg',
-    featureTitle: 'Hydraulic Program of Ruhengeri Diocese in perspective of youth promotion',
+    featureTitle: 'Hydraulic Program of Ruhengeri Diocese in perspective of human promotion',
     featureText:
-      '18 November 2026. How the Hydraulic Program of Ruhengeri Diocese involves youth in capacity building, water supply, hygiene and sanitation, and environmental protection.',
+      '18 November 2026. How the Hydraulic Program of Ruhengeri Diocese involves human in capacity building, water supply, hygiene and sanitation, and environmental protection.',
     featureButton: 'Read more',
-    featureLink: '/news/hydraulic-program-of-ruhengeri-diocese-in-perspective-of-youth-promotion',
+    featureLink: '/news/hydraulic-program-of-ruhengeri-diocese-in-perspective-of-human-promotion',
   };
   await prisma.siteInfo.upsert({ where: { id: 1 }, update: card, create: { id: 1, ...card } });
-  console.log('Home page card filled with the youth promotion story');
+  console.log('Home page card filled with the human promotion story');
 }
 
 main()

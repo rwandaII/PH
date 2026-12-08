@@ -22,7 +22,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/team", 0.8, "monthly"),
     page("/partners", 0.7, "monthly"),
     page("/gallery", 0.7),
-    page("/certificates", 0.6, "monthly"),
     page("/contact", 0.8, "monthly"),
     ...news.items.map((n) => ({ ...page(`/news/${n.slug}`, 0.7, "monthly"), lastModified: n.publishedAt ?? undefined })),
     ...projects.map((p) => page(`/projects/${p.slug}`, 0.8, "monthly")),

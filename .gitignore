@@ -16,3 +16,6 @@ backend/uploads/*
 .playwright-mcp/
 *.log
 .DS_Store
+
+# Local database backups
+backend/backups/

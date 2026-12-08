@@ -45,7 +45,7 @@ export function LocationMap({
                 role="tab"
                 aria-selected={view === t.key}
                 onClick={() => setView(t.key)}
-                className={`min-h-12 flex-1 border-b-[3px] text-[14px] font-semibold transition-colors ${
+                className={`min-h-12 flex-1 border-b-[3px] text-[0.875rem] font-semibold transition-colors ${
                   view === t.key ? "border-accent text-navy" : "border-transparent text-muted hover:text-navy"
                 }`}
               >
@@ -66,11 +66,11 @@ export function LocationMap({
       </div>
 
       <div>
-        <p className="flex items-center gap-2.5 text-[15px] font-semibold text-navy">
+        <p className="flex items-center gap-2.5 text-[0.9375rem] font-semibold text-navy">
           <Pin className="h-[18px] w-auto text-accent" /> {name}
         </p>
-        {address && <p className="mt-2 whitespace-pre-line text-[14.5px] leading-[1.6] text-ink">{address}</p>}
-        <p className="mt-2 text-[13px] text-muted">
+        {address && <p className="mt-2 whitespace-pre-line text-[0.90625rem] leading-[1.6] text-ink">{address}</p>}
+        <p className="mt-2 text-[0.8125rem] text-muted">
           GPS: {latitude}, {longitude}
         </p>
         <div className="mt-6 flex flex-col gap-3">
@@ -78,7 +78,7 @@ export function LocationMap({
             href={directions}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary inline-flex min-h-12 items-center justify-center gap-2.5 px-6 text-[14px] font-semibold"
+            className="btn-primary inline-flex min-h-12 items-center justify-center gap-2.5 px-6 text-[0.875rem] font-semibold"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 11l19-9-9 19-2-8-8-2z" />
@@ -89,7 +89,7 @@ export function LocationMap({
             href={openLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center gap-2.5 border border-accent px-6 text-[14px] font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 border border-accent px-6 text-[0.875rem] font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
           >
             Open in Google Maps
           </a>

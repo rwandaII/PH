@@ -55,7 +55,7 @@ export default function CommentsPage() {
         </div>
       )}
       {comments && waiting > 0 && (
-        <p className="mt-6 text-[14px] font-semibold text-navy">
+        <p className="mt-6 text-[0.875rem] font-semibold text-navy">
           {waiting} {waiting === 1 ? "comment is" : "comments are"} waiting for approval.
         </p>
       )}
@@ -71,26 +71,26 @@ export default function CommentsPage() {
             {comments.map((c) => (
               <li key={c.id} className={`border-b border-[#ececec] px-5 py-4 last:border-b-0 ${c.isApproved ? "" : "border-l-4 border-l-accent"}`}>
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-[14px] font-bold text-navy">{c.name}</span>
-                  <span className="text-[12.5px] text-grey">{dateTime(c.createdAt)}</span>
-                  <span className="text-[12.5px] text-grey">
+                  <span className="text-[0.875rem] font-bold text-navy">{c.name}</span>
+                  <span className="text-[0.78125rem] text-grey">{dateTime(c.createdAt)}</span>
+                  <span className="text-[0.78125rem] text-grey">
                     on{" "}
                     <Link href={`/news/${c.news.slug}#comments`} target="_blank" className="font-semibold text-accent hover:underline">
                       {c.news.title}
                     </Link>
                   </span>
-                  <span className={`ml-auto text-[12px] font-semibold ${c.isApproved ? "text-[#2e7d32]" : "text-accent"}`}>
+                  <span className={`ml-auto text-[0.75rem] font-semibold ${c.isApproved ? "text-[#2e7d32]" : "text-accent"}`}>
                     {c.isApproved ? "Shown on the site" : "Waiting for approval"}
                   </span>
                 </p>
-                <p className="font-text mt-2 whitespace-pre-wrap text-[14.5px] leading-[1.6] text-ink">{c.message}</p>
+                <p className="font-text mt-2 whitespace-pre-wrap text-[0.90625rem] leading-[1.6] text-ink">{c.message}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-5">
                   {c.isApproved ? (
-                    <button type="button" onClick={() => setApproved(c, false)} className="min-h-9 text-[13px] font-semibold text-navy hover:underline">
+                    <button type="button" onClick={() => setApproved(c, false)} className="min-h-9 text-[0.8125rem] font-semibold text-navy hover:underline">
                       Hide from the site
                     </button>
                   ) : (
-                    <button type="button" onClick={() => setApproved(c, true)} className="btn-primary inline-flex min-h-10 items-center px-5 text-[12px] font-semibold">
+                    <button type="button" onClick={() => setApproved(c, true)} className="btn-primary inline-flex min-h-10 items-center px-5 text-[0.75rem] font-semibold">
                       Approve
                     </button>
                   )}

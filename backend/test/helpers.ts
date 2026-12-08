@@ -17,6 +17,7 @@ export async function resetDb() {
     prisma.certificate.deleteMany(),
     prisma.testimonial.deleteMany(),
     prisma.siteImage.deleteMany(),
+    prisma.pageText.deleteMany(),
     prisma.contactMessage.deleteMany(),
     prisma.news.deleteMany(),
     prisma.project.deleteMany(),

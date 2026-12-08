@@ -22,7 +22,7 @@ export function GalleryBrowser({ albums }: { albums: GalleryAlbum[] }) {
   return (
     <>
       <div role="group" aria-label="Show photos from" className="flex flex-wrap gap-x-8 gap-y-2 border-b border-[#bcd6e3]">
-        {FILTERS.map((f) => {
+        {FILTERS.filter((f) => f.value === "all" || photos(f.value) > 0).map((f) => {
           const on = f.value === filter;
           return (
             <button
@@ -30,9 +30,9 @@ export function GalleryBrowser({ albums }: { albums: GalleryAlbum[] }) {
               type="button"
               aria-pressed={on}
               onClick={() => setFilter(f.value)}
-              className={`-mb-px min-h-11 border-b-[3px] text-[15px] transition-colors ${on ? "border-accent font-semibold text-navy" : "border-transparent text-[#4d6b80] hover:text-navy"}`}
+              className={`-mb-px min-h-11 border-b-[3px] text-[0.9375rem] transition-colors ${on ? "border-accent font-semibold text-navy" : "border-transparent text-[#4d6b80] hover:text-navy"}`}
             >
-              {f.label} <span className="text-[13px] font-normal text-muted">({photos(f.value)})</span>
+              {f.label} <span className="text-[0.8125rem] font-normal text-muted">({photos(f.value)})</span>
             </button>
           );
         })}
@@ -43,19 +43,19 @@ export function GalleryBrowser({ albums }: { albums: GalleryAlbum[] }) {
           <li key={a.href}>
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
               <div className="max-w-[640px]">
-                <p className="text-[13px] text-muted">
+                <p className="text-[0.8125rem] text-muted">
                   {a.kind === "news" ? "Story" : "Project"}
                   {a.date && <span className="ml-3">{formatDate(a.date)}</span>}
                   <span className="ml-3">{a.photos.length} photos</span>
                 </p>
-                <h2 className="font-display mt-1.5 text-[26px] font-normal leading-[1.15] text-navy sm:text-[30px]">
+                <h2 className="font-display mt-1.5 text-[1.625rem] font-normal leading-[1.15] text-navy sm:text-[1.875rem]">
                   <Link href={a.href} className="hover:text-accent">
                     {a.title}
                   </Link>
                 </h2>
-                {a.text && <p className="mt-2 text-[14.5px] leading-[1.6] text-ink">{a.text}</p>}
+                {a.text && <p className="mt-2 text-[0.90625rem] leading-[1.6] text-ink">{a.text}</p>}
               </div>
-              <Link href={a.href} className="inline-flex min-h-11 items-center gap-2.5 text-[14px] font-semibold text-accent">
+              <Link href={a.href} className="inline-flex min-h-11 items-center gap-2.5 text-[0.875rem] font-semibold text-accent">
                 {a.kind === "news" ? "Read the story" : "About this project"} <Chevron size={10} />
               </Link>
             </div>

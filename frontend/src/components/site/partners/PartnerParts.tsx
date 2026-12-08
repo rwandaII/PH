@@ -83,7 +83,7 @@ export function PartnerReference({ partner, tone = "light" }: { partner: Partner
   const contacts = contactLines(partner);
   const people = contactPeople(partner);
   if (contacts.length === 0 && people.length === 0) {
-    return <p className={`text-[13.5px] ${tone === "dark" ? "text-white/65" : "text-muted"}`}>No reference details listed.</p>;
+    return <p className={`text-[0.84375rem] ${tone === "dark" ? "text-white/65" : "text-muted"}`}>No reference details listed.</p>;
   }
   const label = tone === "dark" ? "text-[#90e0ef]" : "text-accent";
   const body = tone === "dark" ? "text-white/85" : "text-ink";
@@ -91,8 +91,8 @@ export function PartnerReference({ partner, tone = "light" }: { partner: Partner
     <div className="grid gap-5 sm:grid-cols-2">
       {contacts.length > 0 && (
         <div>
-          <p className={`text-[11px] font-bold uppercase tracking-[.14em] ${label}`}>Office</p>
-          <ul className={`mt-2 space-y-1.5 text-[13.5px] leading-[1.5] ${body}`}>
+          <p className={`text-[0.75rem] font-bold uppercase tracking-[.14em] ${label}`}>Office</p>
+          <ul className={`mt-2 space-y-1.5 text-[0.84375rem] leading-[1.5] ${body}`}>
             {contacts.map((c) => (
               <li key={c}>
                 <ContactLine line={c} tone={tone} />
@@ -103,8 +103,8 @@ export function PartnerReference({ partner, tone = "light" }: { partner: Partner
       )}
       {people.length > 0 && (
         <div>
-          <p className={`text-[11px] font-bold uppercase tracking-[.14em] ${label}`}>{people.length > 1 ? "Contact people" : "Contact person"}</p>
-          <ul className={`mt-2 space-y-2.5 text-[13.5px] leading-[1.45] ${body}`}>
+          <p className={`text-[0.75rem] font-bold uppercase tracking-[.14em] ${label}`}>{people.length > 1 ? "Contact people" : "Contact person"}</p>
+          <ul className={`mt-2 space-y-2.5 text-[0.84375rem] leading-[1.45] ${body}`}>
             {people.map((p) => (
               <li key={p.name}>
                 <span className="block font-semibold">{p.name}</span>
@@ -127,7 +127,7 @@ export function WebsiteLink({ partner, tone = "light" }: { partner: Partner; ton
       href={partner.websiteUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group/web inline-flex min-h-10 items-center gap-2.5 border px-4 text-[12.5px] font-bold transition-colors ${
+      className={`group/web inline-flex min-h-10 items-center gap-2.5 border px-4 text-[0.78125rem] font-bold transition-colors ${
         tone === "dark" ? "border-white/35 text-white hover:border-[#90e0ef] hover:bg-[#90e0ef] hover:text-navy" : "border-accent text-accent hover:bg-accent hover:text-white"
       }`}
     >

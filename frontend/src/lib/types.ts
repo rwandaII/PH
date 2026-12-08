@@ -147,20 +147,6 @@ export interface Partner {
   sortOrder: number;
 }
 
-export type CertificateKind = "certificate" | "appreciation";
-
-/** A certificate or an appreciation (Certificates page). */
-export interface Certificate {
-  id: number;
-  title: string;
-  kind: CertificateKind;
-  issuer: string;
-  /** Date only, as an ISO string at midnight UTC. */
-  issuedOn: string | null;
-  description: string;
-  image: string | null;
-}
-
 /** What a visitor says about the programme, once approved (home page). */
 export interface Testimonial {
   id: number;

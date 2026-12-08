@@ -106,7 +106,7 @@ export function RichTextEditor({
             aria-pressed={t.active}
             onMouseDown={(e) => e.preventDefault()}
             onClick={t.run}
-            className={`min-h-9 px-2.5 text-[13px] ${t.className ?? "font-semibold"} ${t.active ? "bg-navy text-white" : "text-navy hover:bg-white"}`}
+            className={`min-h-9 px-2.5 text-[0.8125rem] ${t.className ?? "font-semibold"} ${t.active ? "bg-navy text-white" : "text-navy hover:bg-white"}`}
           >
             {t.label}
           </button>
@@ -119,7 +119,7 @@ export function RichTextEditor({
             setHref((editor.getAttributes("link").href as string) ?? "");
             setLinkOpen((v) => !v);
           }}
-          className={`min-h-9 px-2.5 text-[13px] font-semibold underline ${on.link ? "bg-navy text-white" : "text-accent hover:bg-white"}`}
+          className={`min-h-9 px-2.5 text-[0.8125rem] font-semibold underline ${on.link ? "bg-navy text-white" : "text-accent hover:bg-white"}`}
         >
           Link
         </button>
@@ -127,7 +127,7 @@ export function RichTextEditor({
 
       {linkOpen && (
         <form onSubmit={applyLink} className="flex flex-wrap items-center gap-2 border-b border-[#d6d6d6] bg-[#fbfbfb] p-2">
-          <label htmlFor={`${id}-link`} className="text-[13px] font-semibold text-navy">
+          <label htmlFor={`${id}-link`} className="text-[0.8125rem] font-semibold text-navy">
             Link address
           </label>
           <input
@@ -135,13 +135,13 @@ export function RichTextEditor({
             value={href}
             onChange={(e) => setHref(e.target.value)}
             placeholder="https://… (leave empty to remove the link)"
-            className="min-h-9 flex-1 border border-[#d6d6d6] px-2 text-[14px]"
+            className="min-h-9 flex-1 border border-[#d6d6d6] px-2 text-[0.875rem]"
             autoFocus
           />
-          <button type="submit" className="btn-primary min-h-9 px-4 text-[12px] font-semibold">
+          <button type="submit" className="btn-primary min-h-9 px-4 text-[0.75rem] font-semibold">
             Apply
           </button>
-          <button type="button" onClick={() => setLinkOpen(false)} className="min-h-9 px-2 text-[12px] font-semibold text-muted">
+          <button type="button" onClick={() => setLinkOpen(false)} className="min-h-9 px-2 text-[0.75rem] font-semibold text-muted">
             Cancel
           </button>
         </form>

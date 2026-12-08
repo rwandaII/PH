@@ -31,13 +31,13 @@ export function LoginForm() {
     <form onSubmit={submit} className="mt-8 space-y-5">
       {error && <Notice kind="error">{error}</Notice>}
       <div>
-        <label htmlFor="email" className="block text-[13px] font-semibold text-navy">
+        <label htmlFor="email" className="block text-[0.8125rem] font-semibold text-navy">
           Email
         </label>
         <input id="email" name="email" type="email" autoComplete="username" required className="field" />
       </div>
       <div>
-        <label htmlFor="password" className="block text-[13px] font-semibold text-navy">
+        <label htmlFor="password" className="block text-[0.8125rem] font-semibold text-navy">
           Password
         </label>
         <PasswordInput id="password" name="password" autoComplete="current-password" required />

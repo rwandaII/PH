@@ -67,7 +67,7 @@ export default function StatisticsPage() {
             <Tile value={data.last30.visitors} label="Visitors, last 30 days" />
             <Tile value={data.last30.views} label="Pages viewed, last 30 days" />
           </ul>
-          <p className="mt-2 text-[12.5px] text-muted">
+          <p className="mt-2 text-[0.78125rem] text-muted">
             A visitor is one person (one browser) on one day; someone who comes back on another day is counted again that day.
           </p>
 
@@ -78,25 +78,25 @@ export default function StatisticsPage() {
 
             <section aria-labelledby="comments-h" className="border border-line bg-white p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="comments-h" className="font-display text-[22px] text-navy">Comments</h2>
-                <Link href="/dashboard/comments" className="text-[13.5px] font-semibold text-accent hover:underline">
+                <h2 id="comments-h" className="font-display text-[1.375rem] text-navy">Comments</h2>
+                <Link href="/dashboard/comments" className="text-[0.84375rem] font-semibold text-accent hover:underline">
                   Manage comments
                 </Link>
               </div>
-              <p className="mt-1 text-[14px] text-muted">
+              <p className="mt-1 text-[0.875rem] text-muted">
                 {data.comments.total} in total, <strong className="text-navy">{data.comments.pending} waiting for approval</strong>
               </p>
               {data.comments.latest.length === 0 ? (
-                <p className="mt-5 text-[14px] text-muted">No comments yet.</p>
+                <p className="mt-5 text-[0.875rem] text-muted">No comments yet.</p>
               ) : (
                 <ul className="mt-5 divide-y divide-[#ececec]">
                   {data.comments.latest.map((c) => (
                     <li key={c.id} className="py-3">
-                      <p className="text-[13.5px]">
+                      <p className="text-[0.84375rem]">
                         <strong className="text-navy">{c.name}</strong> <span className="text-muted">on {c.news.title}</span>
                       </p>
-                      <p className="mt-0.5 line-clamp-2 text-[14px] text-ink">{c.message}</p>
-                      <p className="mt-1 text-[12px] text-muted">
+                      <p className="mt-0.5 line-clamp-2 text-[0.875rem] text-ink">{c.message}</p>
+                      <p className="mt-1 text-[0.75rem] text-muted">
                         {when(c.createdAt)}, {c.isApproved ? "shown on the site" : "waiting for approval"}
                       </p>
                     </li>
@@ -107,25 +107,25 @@ export default function StatisticsPage() {
 
             <section aria-labelledby="messages-h" className="border border-line bg-white p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="messages-h" className="font-display text-[22px] text-navy">Messages</h2>
-                <Link href="/dashboard/messages" className="text-[13.5px] font-semibold text-accent hover:underline">
+                <h2 id="messages-h" className="font-display text-[1.375rem] text-navy">Messages</h2>
+                <Link href="/dashboard/messages" className="text-[0.84375rem] font-semibold text-accent hover:underline">
                   Read messages
                 </Link>
               </div>
-              <p className="mt-1 text-[14px] text-muted">
+              <p className="mt-1 text-[0.875rem] text-muted">
                 {data.messages.total} in total, <strong className="text-navy">{data.messages.unread} unread</strong>
               </p>
               {data.messages.latest.length === 0 ? (
-                <p className="mt-5 text-[14px] text-muted">No messages yet.</p>
+                <p className="mt-5 text-[0.875rem] text-muted">No messages yet.</p>
               ) : (
                 <ul className="mt-5 divide-y divide-[#ececec]">
                   {data.messages.latest.map((m) => (
-                    <li key={m.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3 text-[14px]">
+                    <li key={m.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3 text-[0.875rem]">
                       <span className={m.isRead ? "text-ink" : "font-semibold text-navy"}>
                         {m.name}
                         {m.subject && <span className="font-normal text-muted">: {m.subject}</span>}
                       </span>
-                      <span className="text-[12px] text-muted">{when(m.createdAt)}</span>
+                      <span className="text-[0.75rem] text-muted">{when(m.createdAt)}</span>
                     </li>
                   ))}
                 </ul>
@@ -133,8 +133,8 @@ export default function StatisticsPage() {
             </section>
 
             <section aria-labelledby="content-h" className="border border-line bg-white p-6">
-              <h2 id="content-h" className="font-display text-[22px] text-navy">Published on the site</h2>
-              <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] sm:grid-cols-3">
+              <h2 id="content-h" className="font-display text-[1.375rem] text-navy">Published on the site</h2>
+              <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-[0.875rem] sm:grid-cols-3">
                 {(
                   [
                     ["News stories", data.content.news],
@@ -146,7 +146,7 @@ export default function StatisticsPage() {
                 ).map(([label, n]) => (
                   <div key={label}>
                     <dt className="text-muted">{label}</dt>
-                    <dd className="text-[22px] font-medium text-navy">{n}</dd>
+                    <dd className="text-[1.375rem] font-medium text-navy">{n}</dd>
                   </div>
                 ))}
               </dl>
@@ -161,8 +161,8 @@ export default function StatisticsPage() {
 function Tile({ value, label }: { value: number; label: string }) {
   return (
     <li className="border border-line bg-white px-5 py-5">
-      <span className="block text-[32px] font-medium leading-none text-navy">{value.toLocaleString("en-GB")}</span>
-      <span className="mt-2 block text-[13px] text-muted">{label}</span>
+      <span className="block text-[2rem] font-medium leading-none text-navy">{value.toLocaleString("en-GB")}</span>
+      <span className="mt-2 block text-[0.8125rem] text-muted">{label}</span>
     </li>
   );
 }
@@ -178,19 +178,19 @@ function DailyChart({ days }: { days: Day[] }) {
   return (
     <section aria-labelledby="daily-h" className="mt-10 border border-line bg-white p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="daily-h" className="font-display text-[22px] text-navy">
+        <h2 id="daily-h" className="font-display text-[1.375rem] text-navy">
           Visitors per day, last 30 days
         </h2>
-        <button type="button" onClick={() => setAsTable((v) => !v)} className="min-h-10 text-[13.5px] font-semibold text-accent hover:underline">
+        <button type="button" onClick={() => setAsTable((v) => !v)} className="min-h-10 text-[0.84375rem] font-semibold text-accent hover:underline">
           {asTable ? "Show as chart" : "Show as table"}
         </button>
       </div>
 
       {asTable ? (
         <div className="mt-4 max-h-[320px] overflow-auto">
-          <table className="w-full text-[14px]">
+          <table className="w-full text-[0.875rem]">
             <thead>
-              <tr className="text-left text-[13px] font-semibold text-muted">
+              <tr className="text-left text-[0.8125rem] font-semibold text-muted">
                 <th className="py-2">Day</th>
                 <th className="py-2 text-right">Visitors</th>
                 <th className="py-2 text-right">Pages viewed</th>
@@ -213,7 +213,7 @@ function DailyChart({ days }: { days: Day[] }) {
           {active !== null && (
             <div
               role="status"
-              className={`pointer-events-none absolute z-10 whitespace-nowrap border border-line bg-white px-3 py-2 text-[13px] shadow-[0_8px_20px_-10px_rgba(0,30,70,.4)] ${
+              className={`pointer-events-none absolute z-10 whitespace-nowrap border border-line bg-white px-3 py-2 text-[0.8125rem] shadow-[0_8px_20px_-10px_rgba(0,30,70,.4)] ${
                 active > days.length * 0.75 ? "-translate-x-full" : active < days.length * 0.25 ? "" : "-translate-x-1/2"
               }`}
               style={{ left: `calc(2.75rem + (100% - 2.75rem) * ${(active + 0.5) / days.length})`, bottom: H + 12 }}
@@ -227,7 +227,7 @@ function DailyChart({ days }: { days: Day[] }) {
 
           <div className="flex gap-3">
             {/* scale */}
-            <div className="flex flex-col justify-between text-right text-[11.5px] text-muted" style={{ height: H }}>
+            <div className="flex flex-col justify-between text-right text-[0.75rem] text-muted" style={{ height: H }}>
               <span>{top}</span>
               <span>{top / 2}</span>
               <span>0</span>
@@ -259,7 +259,7 @@ function DailyChart({ days }: { days: Day[] }) {
               </ul>
             </div>
           </div>
-          <div className="ml-8 mt-2 flex justify-between pl-3 text-[11.5px] text-muted">
+          <div className="ml-8 mt-2 flex justify-between pl-3 text-[0.75rem] text-muted">
             <span>{shortDay(days[0].day)}</span>
             <span>{shortDay(days[Math.floor(days.length / 2)].day)}</span>
             <span>Today</span>
@@ -275,14 +275,14 @@ function TopPages({ pages }: { pages: { path: string; views: number }[] }) {
   const max = Math.max(1, ...pages.map((p) => p.views));
   return (
     <section aria-labelledby="top-h" className="border border-line bg-white p-6">
-      <h2 id="top-h" className="font-display text-[22px] text-navy">Most viewed pages, last 30 days</h2>
+      <h2 id="top-h" className="font-display text-[1.375rem] text-navy">Most viewed pages, last 30 days</h2>
       {pages.length === 0 ? (
-        <p className="mt-5 text-[14px] text-muted">No visits counted yet. They appear here as people open the site.</p>
+        <p className="mt-5 text-[0.875rem] text-muted">No visits counted yet. They appear here as people open the site.</p>
       ) : (
         <ol className="mt-5 space-y-3">
           {pages.map((p) => (
             <li key={p.path}>
-              <div className="flex items-baseline justify-between gap-3 text-[14px]">
+              <div className="flex items-baseline justify-between gap-3 text-[0.875rem]">
                 <a href={p.path} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate text-ink hover:text-accent">
                   {pageName(p.path)}
                 </a>

@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { Chevron } from "@/components/site/icons";
 
 export const btnPrimary =
-  "btn-primary inline-flex min-h-11 items-center justify-center gap-3 px-7 text-[14px] font-semibold disabled:opacity-60";
+  "btn-primary inline-flex min-h-11 items-center justify-center gap-3 px-7 text-[0.875rem] font-semibold disabled:opacity-60";
 export const btnPlain =
-  "inline-flex min-h-11 items-center justify-center gap-3 border border-line bg-white px-6 text-[13px] font-semibold text-navy hover:border-navy disabled:opacity-60";
-export const labelClass = "block text-[13px] font-semibold text-navy";
-export const hintClass = "mt-1 text-[12.5px] text-muted";
+  "inline-flex min-h-11 items-center justify-center gap-3 border border-line bg-white px-6 text-[0.8125rem] font-semibold text-navy hover:border-navy disabled:opacity-60";
+export const labelClass = "block text-[0.8125rem] font-semibold text-navy";
+export const hintClass = "mt-1 text-[0.78125rem] text-muted";
 
 /** Two-tone ALU heading for dashboard pages, with optional action on the right. */
 export function PageHead({
@@ -29,13 +29,13 @@ export function PageHead({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         {back && (
-          <Link href={back.href} className="mb-3 inline-flex min-h-8 items-center gap-2 text-[13px] font-semibold text-accent">
+          <Link href={back.href} className="mb-3 inline-flex min-h-8 items-center gap-2 text-[0.8125rem] font-semibold text-accent">
             <Chevron className="rotate-180" size={11} /> {back.label}
           </Link>
         )}
         {/* One plain heading in sentence case, e.g. "Manage team members" */}
-        <h1 className="font-display text-[32px] font-medium leading-[1.1] text-navy">{`${light} ${bold}`.replace(/\.$/, "")}</h1>
-        {intro && <p className="mt-2 text-[14px] text-muted">{intro}</p>}
+        <h1 className="font-display text-[2rem] font-medium leading-[1.1] text-navy">{`${light} ${bold}`.replace(/\.$/, "")}</h1>
+        {intro && <p className="mt-2 text-[0.875rem] text-muted">{intro}</p>}
       </div>
       {action}
     </div>
@@ -49,7 +49,7 @@ export function Notice({ kind = "info", children }: { kind?: "info" | "error" | 
     success: "border-l-[#2e7d4f]",
   };
   return (
-    <div role={kind === "error" ? "alert" : "status"} className={`border border-line border-l-4 bg-white px-4 py-3 text-[14px] ${colors[kind]}`}>
+    <div role={kind === "error" ? "alert" : "status"} className={`border border-line border-l-4 bg-white px-4 py-3 text-[0.875rem] ${colors[kind]}`}>
       {children}
     </div>
   );
@@ -76,7 +76,7 @@ export function ConfirmDelete({
 
   if (!asking) {
     return (
-      <button type="button" disabled={disabled} onClick={() => setAsking(true)} className="min-h-9 px-1 text-[13px] font-semibold text-danger hover:underline disabled:opacity-50">
+      <button type="button" disabled={disabled} onClick={() => setAsking(true)} className="min-h-9 px-1 text-[0.8125rem] font-semibold text-danger hover:underline disabled:opacity-50">
         {label}
       </button>
     );
@@ -95,11 +95,11 @@ export function ConfirmDelete({
             setAsking(false);
           }
         }}
-        className="min-h-9 bg-danger px-3 text-[12px] font-bold text-white disabled:opacity-60"
+        className="min-h-9 bg-danger px-3 text-[0.75rem] font-bold text-white disabled:opacity-60"
       >
         {busy ? "Deleting…" : "Really delete?"}
       </button>
-      <button type="button" onClick={() => setAsking(false)} className="min-h-9 px-1 text-[12px] font-semibold text-muted hover:underline">
+      <button type="button" onClick={() => setAsking(false)} className="min-h-9 px-1 text-[0.75rem] font-semibold text-muted hover:underline">
         Keep
       </button>
     </span>
@@ -107,7 +107,7 @@ export function ConfirmDelete({
 }
 
 export function Loading({ what = "Loading" }: { what?: string }) {
-  return <p className="py-10 text-[14px] text-muted">{what}…</p>;
+  return <p className="py-10 text-[0.875rem] text-muted">{what}…</p>;
 }
 
 export function formatShortDate(value: string | null | undefined): string {

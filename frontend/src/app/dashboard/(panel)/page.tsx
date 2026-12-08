@@ -14,7 +14,6 @@ interface Stats {
   team: number;
   partners: number;
   services: number;
-  certificates: number;
   unreadMessages: number;
   pendingComments: number;
   pendingTestimonials: number;
@@ -26,14 +25,13 @@ const TILES: { key: keyof Stats; label: string; href: string }[] = [
   { key: "services", label: "Services", href: "/dashboard/services" },
   { key: "team", label: "Team members", href: "/dashboard/team" },
   { key: "partners", label: "Partners", href: "/dashboard/partners" },
-  { key: "certificates", label: "Certificates", href: "/dashboard/certificates" },
   { key: "pendingTestimonials", label: "Comments about us waiting", href: "/dashboard/testimonials" },
   { key: "pendingComments", label: "Story comments waiting", href: "/dashboard/comments" },
   { key: "unreadMessages", label: "Unread messages", href: "/dashboard/messages" },
 ];
 
-const secondary = "inline-flex min-h-11 items-center gap-3 border border-line bg-white px-6 text-[14px] font-semibold text-navy hover:border-navy";
-const attention = "border-l-4 border-accent bg-white px-5 py-3 text-[14px] text-navy transition-colors hover:bg-mist";
+const secondary = "inline-flex min-h-11 items-center gap-3 border border-line bg-white px-6 text-[0.875rem] font-semibold text-navy hover:border-navy";
+const attention = "border-l-4 border-accent bg-white px-5 py-3 text-[0.875rem] text-navy transition-colors hover:bg-mist";
 
 export default function OverviewPage() {
   const { admin } = useSession();
@@ -94,8 +92,8 @@ export default function OverviewPage() {
 
   return (
     <>
-      <h1 className="font-display text-[34px] font-medium leading-[1.1] text-navy">Welcome back, {admin.name}</h1>
-      <p className="mt-2 text-[15px] text-muted">
+      <h1 className="font-display text-[2.125rem] font-medium leading-[1.1] text-navy">Welcome back, {admin.name}</h1>
+      <p className="mt-2 text-[0.9375rem] text-muted">
         Here is what is on the site now, and what needs your attention. Changes you save show on the public site straight away.
       </p>
 
@@ -117,8 +115,8 @@ export default function OverviewPage() {
 
       <section aria-label="Site content" className="mt-8 bg-navy p-6 text-white sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="font-display text-[22px]">On the site now</p>
-          <Link href="/dashboard/statistics" className="text-[14px] font-semibold text-sky underline decoration-sky/40 underline-offset-4 hover:decoration-sky">
+          <p className="font-display text-[1.375rem]">On the site now</p>
+          <Link href="/dashboard/statistics" className="text-[0.875rem] font-semibold text-sky underline decoration-sky/40 underline-offset-4 hover:decoration-sky">
             See visitors and statistics
           </Link>
         </div>
@@ -131,8 +129,8 @@ export default function OverviewPage() {
                   href={t.href}
                   className={`block bg-white px-5 py-6 text-navy transition-[translate,box-shadow] hover:bg-[#f3f6fa] hover:shadow-[0_16px_30px_-20px_rgba(0,0,0,.6)] hover:[translate:0_-3px] ${waiting ? "border-l-4 border-accent" : ""}`}
                 >
-                  <span className="block text-[30px] font-medium">{stats ? stats[t.key] : "–"}</span>
-                  <span className="font-text mt-1 block text-[13px] text-[#555555]">{t.label}</span>
+                  <span className="block text-[1.875rem] font-medium">{stats ? stats[t.key] : "–"}</span>
+                  <span className="font-text mt-1 block text-[0.8125rem] text-[#555555]">{t.label}</span>
                 </Link>
               </li>
             );
@@ -141,7 +139,7 @@ export default function OverviewPage() {
       </section>
 
       <section aria-labelledby="quick" className="mt-10">
-        <h2 id="quick" className="font-display border-b-2 border-accent pb-4 text-[26px] font-medium text-navy">
+        <h2 id="quick" className="font-display border-b-2 border-accent pb-4 text-[1.625rem] font-medium text-navy">
           Quick actions
         </h2>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -153,9 +151,6 @@ export default function OverviewPage() {
           </Link>
           <Link href="/dashboard/team/new" className={btnPrimary}>
             <Chevron /> Add a team member
-          </Link>
-          <Link href="/dashboard/certificates/new" className={btnPrimary}>
-            <Chevron /> Add a certificate
           </Link>
           <Link href="/dashboard/pictures" className={secondary}>
             Change pictures and sliders

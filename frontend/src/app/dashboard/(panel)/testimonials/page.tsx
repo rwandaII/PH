@@ -81,7 +81,7 @@ export default function TestimonialsPage() {
             role="tab"
             aria-selected={filter === t.key}
             onClick={() => setFilter(t.key)}
-            className={`-mb-px min-h-11 border-b-[3px] text-[14px] font-semibold ${filter === t.key ? "border-accent text-navy" : "border-transparent text-muted hover:text-navy"}`}
+            className={`-mb-px min-h-11 border-b-[3px] text-[0.875rem] font-semibold ${filter === t.key ? "border-accent text-navy" : "border-transparent text-muted hover:text-navy"}`}
           >
             {t.label} <span className="font-normal text-grey">({t.n})</span>
           </button>
@@ -102,21 +102,21 @@ export default function TestimonialsPage() {
             {visible.map((t) => (
               <li key={t.id} className={`border-b border-[#ececec] px-5 py-4 last:border-b-0 ${t.isApproved ? "" : "border-l-4 border-l-accent"}`}>
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-[14px] font-bold text-navy">{t.name}</span>
-                  {t.place && <span className="text-[13px] text-muted">{t.place}</span>}
-                  <span className="text-[12.5px] text-grey">{dateTime(t.createdAt)}</span>
-                  <span className={`ml-auto text-[12px] font-semibold ${t.isApproved ? "text-[#2e7d32]" : "text-accent"}`}>
+                  <span className="text-[0.875rem] font-bold text-navy">{t.name}</span>
+                  {t.place && <span className="text-[0.8125rem] text-muted">{t.place}</span>}
+                  <span className="text-[0.78125rem] text-grey">{dateTime(t.createdAt)}</span>
+                  <span className={`ml-auto text-[0.75rem] font-semibold ${t.isApproved ? "text-[#2e7d32]" : "text-accent"}`}>
                     {t.isApproved ? "Shown on the home page" : "Waiting for approval"}
                   </span>
                 </p>
-                <p className="font-text mt-2 whitespace-pre-wrap text-[14.5px] leading-[1.6] text-ink">{t.message}</p>
+                <p className="font-text mt-2 whitespace-pre-wrap text-[0.90625rem] leading-[1.6] text-ink">{t.message}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-5">
                   {t.isApproved ? (
-                    <button type="button" onClick={() => setApproved(t, false)} className="min-h-9 text-[13px] font-semibold text-navy hover:underline">
+                    <button type="button" onClick={() => setApproved(t, false)} className="min-h-9 text-[0.8125rem] font-semibold text-navy hover:underline">
                       Hide from the site
                     </button>
                   ) : (
-                    <button type="button" onClick={() => setApproved(t, true)} className="btn-primary inline-flex min-h-10 items-center px-5 text-[12px] font-semibold">
+                    <button type="button" onClick={() => setApproved(t, true)} className="btn-primary inline-flex min-h-10 items-center px-5 text-[0.75rem] font-semibold">
                       Approve
                     </button>
                   )}

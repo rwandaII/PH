@@ -3,18 +3,19 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { formatDate } from "@/lib/format";
+import type { Words } from "@/lib/page-text";
 import type { Testimonial } from "@/lib/types";
 
 /** Lines of a comment shown before "View more". */
 const LINES = 4;
-const LINE_HEIGHT = 22; // px, matches leading-[22px] below
+const LINE_HEIGHT = 22; // px at the default font size (leading-[1.375rem] below); measured on screen
 
 /**
  * "What people say": approved comments from the Contact page, two at a time, in the same
  * testimonial style as the home team section. Long comments show four lines; "View more" opens
  * the card smoothly to the full text.
  */
-export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
+export function TestimonialsCarousel({ items, words }: { items: Testimonial[]; words: Words }) {
   const [page, setPage] = useState(0);
   const pages = Math.ceil(items.length / 2);
   const shown = items.slice(page * 2, page * 2 + 2);
@@ -23,26 +24,26 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   return (
     <section id="what-people-say" aria-labelledby="what-people-say-heading" className="bg-white">
       <div className="mx-auto max-w-[1172px] px-4 pb-24">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-14">
+        <div className="flex flex-wrap items-end justify-between gap-4 pt-16">
           <div>
-            <h2 id="what-people-say-heading" className="font-display text-[30px] font-normal leading-[1.1] text-navy sm:text-[34px]">
-              What people say about us
+            <h2 id="what-people-say-heading" className="font-display text-[1.875rem] font-normal leading-[1.1] text-navy sm:text-[2.125rem]">
+              {words["home.testimonials.heading"]}
             </h2>
-            <p className="mt-2 text-[14.5px] text-muted">Comments from the people and communities we work with.</p>
+            <p className="mt-2 text-[0.90625rem] text-muted">{words["home.testimonials.text"]}</p>
           </div>
           <Link
             href="/contact#comment"
-            className="inline-flex min-h-11 items-center border border-accent px-5 text-[14px] font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+            className="inline-flex min-h-11 items-center border border-accent px-5 text-[0.875rem] font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
           >
-            Share your comment
+            {words["home.testimonials.share"]}
           </Link>
         </div>
 
         {items.length === 0 ? (
-          <p className="mt-10 max-w-[60ch] text-[15px] leading-[1.6] text-muted">
-            No comments yet. Has our work made a difference for you or your community?{" "}
+          <p className="mt-10 max-w-[60ch] text-[0.9375rem] leading-[1.6] text-muted">
+            {words["home.testimonials.empty"]}{" "}
             <Link href="/contact#comment" className="font-semibold text-accent hover:underline">
-              Be the first to tell us
+              {words["home.testimonials.first"]}
             </Link>
             .
           </p>
@@ -52,7 +53,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
             <ul key={page} className="flex flex-1 flex-wrap gap-x-12 gap-y-10">
               {shown.map((t, i) => (
                 <li key={t.id} className="testimonial-in flex-[1_1_420px]" style={{ animationDelay: `${i * 120}ms` }}>
-                  <TestimonialCard t={t} />
+                  <TestimonialCard t={t} more={words["home.testimonials.more"]} less={words["home.testimonials.less"]} />
                 </li>
               ))}
             </ul>
@@ -60,7 +61,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
           </div>
         )}
         {pages > 1 && (
-          <p className="mt-6 text-center text-[12.5px] text-grey" aria-live="polite">
+          <p className="mt-6 text-center text-[0.78125rem] text-grey" aria-live="polite">
             {page + 1} of {pages}
           </p>
         )}
@@ -69,18 +70,23 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   );
 }
 
-function TestimonialCard({ t }: { t: Testimonial }) {
+function TestimonialCard({ t, more, less }: { t: Testimonial; more: string; less: string }) {
   const textRef = useRef<HTMLParagraphElement>(null);
   const [open, setOpen] = useState(false);
   const [full, setFull] = useState(0);
-  const collapsed = LINES * LINE_HEIGHT;
+  const [lineHeight, setLineHeight] = useState(LINE_HEIGHT);
+  const collapsed = LINES * lineHeight;
   const long = full > collapsed + 2;
 
-  // Measure the whole comment, and again when the width changes.
+  // Measure the whole comment and one line (it grows with the visitor's font size), and again
+  // when the width changes.
   useLayoutEffect(() => {
     const el = textRef.current;
     if (!el) return;
-    const measure = () => setFull(el.scrollHeight);
+    const measure = () => {
+      setFull(el.scrollHeight);
+      setLineHeight(parseFloat(getComputedStyle(el).lineHeight) || LINE_HEIGHT);
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -95,21 +101,16 @@ function TestimonialCard({ t }: { t: Testimonial }) {
     .join("");
 
   return (
-    <article className="testimonial-card lift-card flex flex-col items-start gap-5 bg-white p-2 sm:flex-row">
-      <div aria-hidden="true" className="testimonial-avatar relative flex h-28 w-28 flex-none items-center justify-center rounded-full bg-[#e3e3e3]">
-        <span className="flex h-[100px] w-[100px] items-center justify-center rounded-full bg-[radial-gradient(120%_120%_at_30%_20%,#48cae4_0%,#0077b6_50%,#023e7d_100%)] text-[30px] font-bold text-white">
-          {initials || "“"}
-        </span>
-        <span className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[26px] leading-none text-accent shadow-md">
-          ”
-        </span>
-      </div>
+    <article className="testimonial-card lift-card flex items-start gap-4 bg-white p-2">
+      <span aria-hidden="true" className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-accent text-[0.9375rem] font-bold text-white">
+        {initials || "“"}
+      </span>
       <div className="min-w-0 flex-1">
         <div className="relative">
           <p
             ref={textRef}
             id={`testimonial-${t.id}`}
-            className="font-text overflow-hidden whitespace-pre-line text-[14.5px] leading-[22px] text-[#555555] transition-[max-height] duration-500 ease-out"
+            className="font-text overflow-hidden whitespace-pre-line text-[0.90625rem] leading-[1.375rem] text-[#555555] transition-[max-height] duration-500 ease-out"
             style={{ maxHeight: open || !long ? (full || undefined) : collapsed }}
           >
             {t.message}
@@ -124,16 +125,16 @@ function TestimonialCard({ t }: { t: Testimonial }) {
             aria-expanded={open}
             aria-controls={`testimonial-${t.id}`}
             onClick={() => setOpen((v) => !v)}
-            className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[13px] font-semibold text-accent hover:underline"
+            className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[0.8125rem] font-semibold text-accent hover:underline"
           >
-            {open ? "View less" : "View more"}
+            {open ? less : more}
             <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
               <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         )}
-        <p className="mt-5 text-[13px] font-bold text-band">{t.name}</p>
-        <p className="mt-0.5 text-[12px] text-grey">
+        <p className="mt-5 text-[0.8125rem] font-bold text-band">{t.name}</p>
+        <p className="mt-0.5 text-[0.75rem] text-grey">
           {[t.place, formatDate(t.createdAt)].filter(Boolean).join(", ")}
         </p>
       </div>

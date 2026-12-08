@@ -5,7 +5,8 @@
   navy: header, footer, panels (deep water). accent: buttons, links, rules (ocean blue).
   band / band-2: the big band and the quarter circle. deep: big letter, number circle.
   mist: light section backgrounds. danger stays red for errors and deletes.
-  Fonts: Montserrat (body, nav, headings in cards), Bitter (section headings), Open Sans (long text).
+  Fonts: Bitter (section headings) and Inter (everything else, chosen for
+  readability). Text sizes are in rem, so they follow the visitor's browser font-size setting.
 */
 :root {
   --navy: #002e6d;
@@ -20,7 +21,8 @@
   --deep: #023e7d;
   --ink: #333333;
   --muted: #666666;
-  --grey: #8a8a8a;
+  /* Small print (dates, roles): dark enough to read on white and on mist (WCAG AA, 4.5:1). */
+  --grey: #646b70;
   --line: #d9d9d9;
   --mist: #e6f2f7;
   --paper: #ffffff;
@@ -47,7 +49,7 @@
   --color-danger: var(--danger);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
-  --font-text: var(--font-text);
+  --font-text: var(--font-body);
 }
 
 html {
@@ -58,7 +60,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
@@ -67,7 +69,7 @@ body {
 }
 
 .font-text {
-  font-family: var(--font-text), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
 :focus-visible {
@@ -133,7 +135,7 @@ body {
   padding: 14px 25px;
   border-bottom: 1px solid rgb(255 255 255 / 0.18);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -150,7 +152,7 @@ body {
   border: 1px solid #d6d6d6;
   background: #ffffff;
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--ink);
 }
@@ -162,8 +164,8 @@ body {
 
 /* Rich text written in the dashboard editor, in ALU's article style */
 .richtext {
-  font-family: var(--font-text), system-ui, sans-serif;
-  font-size: 14.5px;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.90625rem;
   line-height: 1.7;
   color: #6f6f6f;
 }
@@ -174,7 +176,7 @@ body {
 .richtext h3 {
   margin-top: 26px;
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink);
 }
@@ -214,7 +216,7 @@ body {
   aspect-ratio: 16 / 9;
 }
 .richtext em {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--grey);
 }
 
@@ -371,25 +373,6 @@ li:nth-child(3n):is(.float-card, .team-card, .pop-chip, .pop-portrait, .testimon
   animation-delay: -5.3s;
 }
 
-/* Header water lines drift slowly towards the middle and back. The lines are a still picture;
-   only this transform moves, so nothing is redrawn while it plays. */
-@keyframes water-flow {
-  from {
-    transform: translate3d(0, -3px, 0);
-  }
-  to {
-    transform: translate3d(-34px, 3px, 0);
-  }
-}
-.water-flow {
-  animation: water-flow 13s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.water-flow-left {
-  animation-direction: alternate-reverse;
-  animation-duration: 15s;
-}
-
 /* Header sliders: the picture on show eases slowly closer (components/site/HeaderSlides.tsx). */
 @keyframes slide-zoom {
   from {
@@ -417,36 +400,6 @@ li:nth-child(3n):is(.float-card, .team-card, .pop-chip, .pop-portrait, .testimon
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
-}
-
-/* About → "Who we are" emblem panel: waves drift sideways (seamless, the SVG is two waves wide)
-   and the light behind the emblem breathes. Transform and opacity only, so it stays smooth. */
-@keyframes emblem-wave {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-.emblem-wave {
-  animation: emblem-wave 9s linear infinite;
-  will-change: transform;
-}
-.emblem-wave-back {
-  animation-duration: 15s;
-  animation-direction: reverse;
-}
-@keyframes emblem-glow {
-  0%,
-  100% {
-    opacity: 0.75;
-    scale: 1;
-  }
-  50% {
-    opacity: 1;
-    scale: 1.12;
-  }
-}
-.emblem-glow {
-  animation: emblem-glow 6s ease-in-out infinite;
 }
 
 /* Back-to-top drop: one colour, swaying slowly all the time. */
@@ -569,16 +522,21 @@ html.js [data-reveal].draw-line.is-visible {
   transform: translateX(120%);
 }
 
-/* Hero slideshow: each new slide glides in. */
-@keyframes hero-card-in {
+/* Hero slideshow: the words of each slide rise in, and the showing photo drifts slowly closer
+   (8.5 s, a little longer than a slide, so it never stops mid-slide). */
+@keyframes hero-zoom {
   from {
-    opacity: 0;
-    transform: translateX(-40px) scale(0.97);
+    transform: scale(1);
   }
   to {
-    opacity: 1;
-    transform: none;
+    transform: scale(1.08);
   }
+}
+.hero-zoom {
+  animation: hero-zoom 8.5s ease-out both;
+}
+.hero-zoom-rest {
+  transform: scale(1.08);
 }
 @keyframes rise-in {
   from {
@@ -589,9 +547,6 @@ html.js [data-reveal].draw-line.is-visible {
     opacity: 1;
     transform: none;
   }
-}
-.hero-card-in {
-  animation: hero-card-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .hero-text-in {
   animation: rise-in 0.8s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -670,7 +625,7 @@ html.js [data-reveal].draw-line.is-visible {
     transform: none;
     transition: none;
   }
-  .hero-card-in,
+  .hero-zoom,
   .hero-text-in,
   .hero-bg-in,
   .fade-in,
@@ -695,11 +650,8 @@ html.js [data-reveal].draw-line.is-visible {
   .logo-mark,
   .team-part:target .team-card,
   .drop-wave,
-  .water-flow,
   .slide-zoom,
   .marquee-track,
-  .emblem-wave,
-  .emblem-glow,
   .testimonial-in,
   .float-card,
   .team-card,
@@ -752,7 +704,7 @@ html.js [data-reveal].draw-line.is-visible {
 
 /* ---------- News story text: larger, easy-to-read lines and a drop cap ---------- */
 .story-text p {
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.8;
   color: var(--ink);
 }
@@ -780,128 +732,6 @@ html.js [data-reveal].draw-line.is-visible {
 .no-copy [contenteditable] {
   -webkit-user-select: text;
   user-select: text;
-}
-
-/* ---------- Profile arch (team member page): a drop of water falls onto the picture ---------- */
-.profile-drop {
-  opacity: 0;
-  transform: translate(-50%, -220px);
-  animation: profile-drop-fall 1.15s 0.35s cubic-bezier(0.55, 0, 0.9, 0.45) forwards;
-}
-@keyframes profile-drop-fall {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -220px) scale(0.7, 0.9);
-  }
-  12% {
-    opacity: 1;
-  }
-  78% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(0.9, 1.15);
-  }
-  86% {
-    opacity: 1;
-    transform: translate(-50%, 8px) scale(1.6, 0.45);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, 10px) scale(2, 0.2);
-  }
-}
-/* rings spreading where the drop lands */
-.profile-ripple {
-  width: 120px;
-  height: 28px;
-  margin-left: -60px;
-  border: 2px solid #90e0ef;
-  border-radius: 50%;
-  opacity: 0;
-  transform: scale(0.1);
-  animation: profile-ripple 1s 1.3s ease-out forwards;
-}
-.profile-ripple-2 {
-  animation-delay: 1.5s;
-  border-color: rgba(255, 255, 255, 0.85);
-}
-@keyframes profile-ripple {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-}
-/* two tiny droplets thrown out by the splash */
-.profile-splash {
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  border-radius: 50%;
-  background: #90e0ef;
-  opacity: 0;
-}
-.profile-splash-l {
-  animation: profile-splash-l 0.7s 1.3s ease-out forwards;
-}
-.profile-splash-r {
-  animation: profile-splash-r 0.7s 1.33s ease-out forwards;
-}
-@keyframes profile-splash-l {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-  60% {
-    opacity: 1;
-    transform: translate(-30px, -26px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-44px, -6px);
-  }
-}
-@keyframes profile-splash-r {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-  60% {
-    opacity: 1;
-    transform: translate(28px, -30px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(42px, -8px);
-  }
-}
-/* the arch gives a small bounce when the drop lands */
-.profile-arch-shape {
-  animation: profile-arch-land 0.6s 1.28s cubic-bezier(0.34, 1.6, 0.64, 1) both;
-  transform-origin: 50% 100%;
-}
-@keyframes profile-arch-land {
-  0% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(1.03, 0.97);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .profile-drop,
-  .profile-ripple,
-  .profile-splash {
-    display: none;
-  }
-  .profile-arch-shape {
-    animation: none;
-  }
 }
 
 /* ---------- Partners page: map routes, local network, cards ---------- */
@@ -1006,31 +836,13 @@ html.js [data-reveal]:not(.is-visible) .donor-mark {
   color: var(--accent);
 }
 
-/* ---------- Key technical team: water gauge ---------- */
-.gauge-water {
-  transform: translateY(var(--level));
-  transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
-}
-html.js .key-team-item[data-reveal]:not(.is-visible) .gauge-water {
-  transform: translateY(100%);
-}
-@keyframes gauge-wave {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.gauge-wave {
-  animation: gauge-wave 3.4s linear infinite;
-}
-.key-card:hover .gauge-wave {
-  animation-duration: 1.2s;
-}
+/* ---------- Key technical team ---------- */
 .key-team-item:target .key-card {
   border-color: var(--accent);
   animation: target-glow 1.4s ease-out 2;
 }
 
-/* ---------- About: target groups, achievements, approaches, MEAL ---------- */
+/* ---------- About: target groups, achievements, approaches ---------- */
 .target-card {
   transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
 }
@@ -1098,101 +910,26 @@ li:nth-child(3n) .target-icon {
 .approach-card:hover .approach-num {
   background-position: 0 100%;
 }
-/* MEAL loop: the steps light up one after another (2 s each), the letter swells, water rises in the card */
-@keyframes meal-step {
-  0%,
-  25%,
-  100% {
-    border-color: #d6e7f0;
-    box-shadow: none;
-  }
-  4%,
-  21% {
-    border-color: var(--accent);
-    box-shadow: 0 22px 44px -28px rgba(0, 46, 109, 0.55);
-  }
-}
-.meal-step {
-  animation: meal-step 8s ease-in-out infinite;
-}
-@keyframes meal-step-fill {
-  0%,
-  25%,
-  100% {
-    height: 0;
-  }
-  8%,
-  21% {
-    height: 100%;
-  }
-}
-.meal-step-fill {
-  animation: meal-step-fill 8s ease-in-out infinite;
-}
-@keyframes meal-pulse {
-  0%,
-  25%,
-  100% {
-    background-color: var(--navy);
-    scale: 1;
-  }
-  6%,
-  18% {
-    background-color: var(--accent);
-    scale: 1.12;
-  }
-}
-.meal-letter {
-  animation: meal-pulse 8s ease-in-out infinite;
-}
-.meal-step:hover {
-  border-color: var(--accent);
-}
-.risk-row {
-  transition: translate 0.3s;
-}
-.risk-row:hover {
-  translate: 4px 0;
-}
-@keyframes tab-wave {
-  to {
-    background-position: 20px 0;
-  }
-}
-.tab-wave {
-  animation: tab-wave 0.9s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .route-flow,
   .map-ping,
   .panel-in,
   .ref-details[open] .ref-body,
-  .gauge-wave,
   .key-team-item:target .key-card,
-  .target-icon,
-  .meal-step,
-  .meal-step-fill,
-  .meal-letter,
-  .tab-wave {
+  .target-icon {
     animation: none;
   }
-  .gauge-water,
   .target-fill,
   .approach-num,
   .donor-mark {
     transition: none;
-  }
-  html.js .key-team-item[data-reveal]:not(.is-visible) .gauge-water {
-    transform: translateY(var(--level));
   }
   html.js [data-reveal]:not(.is-visible) .donor-mark {
     background-size: 100% 100%;
   }
   .target-card:hover,
   .approach-card:hover,
-  .structure-row:hover,
-  .risk-row:hover {
+  .structure-row:hover {
     translate: none;
   }
   .spot-card:hover .logo-tile {

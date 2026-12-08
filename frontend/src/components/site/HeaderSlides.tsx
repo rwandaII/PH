@@ -20,6 +20,7 @@ export function HeaderSlides({
   interval = 6000,
   controlsClassName = "bottom-5 left-1/2 -translate-x-1/2",
   label = "Header pictures",
+  eager = true,
 }: {
   images: string[];
   className?: string;
@@ -29,6 +30,8 @@ export function HeaderSlides({
   /** Where the dots sit (absolute position classes, relative to the slider). */
   controlsClassName?: string;
   label?: string;
+  /** Load the first picture straight away (headers). Pass false for sliders further down a page. */
+  eager?: boolean;
 }) {
   const list = images.length > 0 ? images : [];
   const [current, setCurrent] = useState(0);
@@ -58,8 +61,8 @@ export function HeaderSlides({
             src={src}
             alt=""
             sizes={sizes}
-            priority={i === 0}
-            loading={i === 0 ? "eager" : "lazy"}
+            priority={eager && i === 0}
+            loading={eager && i === 0 ? "eager" : "lazy"}
             className={`h-full w-full object-cover ${i === current ? "slide-zoom" : ""} ${imgClassName}`}
           />
         </div>

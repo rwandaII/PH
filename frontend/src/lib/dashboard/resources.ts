@@ -27,7 +27,7 @@ export interface ColumnDef {
 }
 
 export interface ResourceDef {
-  key: "news" | "projects" | "team" | "partners" | "services" | "certificates";
+  key: "news" | "projects" | "team" | "partners" | "services";
   label: string;
   singular: string;
   /** Path under /api/admin. */
@@ -44,11 +44,6 @@ export const STATUS_OPTIONS = [
   { value: "planned", label: "Planned" },
   { value: "ongoing", label: "In progress" },
   { value: "completed", label: "Completed" },
-];
-
-export const CERTIFICATE_KINDS = [
-  { value: "certificate", label: "Certificate" },
-  { value: "appreciation", label: "Appreciation" },
 ];
 
 const sortField: FieldDef = {
@@ -227,32 +222,6 @@ export const RESOURCES: Record<ResourceDef["key"], ResourceDef> = {
       { name: "photo", label: "Photo", type: "image", hint: "A landscape photo of this work." },
       { name: "slug", label: "Web address", type: "text", hint: "Leave empty to make one from the name.", narrow: true },
       { ...sortField },
-    ],
-  },
-  certificates: {
-    key: "certificates",
-    label: "Certificates",
-    singular: "certificate",
-    api: "/admin/certificates",
-    publicPath: (i) => (i.isPublished ? "/certificates" : null),
-    newLabel: "Add a certificate",
-    intro: "Certificates and appreciations the program has received. They appear on the public Certificates page once you publish them.",
-    columns: [
-      { key: "image", label: "", kind: "image" },
-      { key: "title", label: "Title", kind: "title" },
-      { key: "kind", label: "Type", kind: "status" },
-      { key: "isPublished", label: "Status", kind: "published" },
-      { key: "issuedOn", label: "Date", kind: "date" },
-    ],
-    fields: [
-      { name: "title", label: "Title", type: "text", required: true, hint: "e.g. Certificate of Compliance, or Letter of appreciation" },
-      { name: "kind", label: "Type", type: "select", options: CERTIFICATE_KINDS, initial: "certificate", narrow: true },
-      { name: "issuedOn", label: "Date", type: "date", narrow: true, hint: "The date on the document. Can be left empty." },
-      { name: "issuer", label: "Given by", type: "text", hint: "The organisation or person, e.g. Rwanda Governance Board (RGB)." },
-      { name: "image", label: "Scan or photo of the document", type: "image", hint: "A clear JPG or PNG of the whole page." },
-      { name: "description", label: "What it says", type: "textarea", hint: "A short summary of what the document certifies or thanks the program for." },
-      { ...sortField },
-      { name: "isPublished", label: "Show on the public site", type: "checkbox", initial: true },
     ],
   },
 };

@@ -18,7 +18,7 @@ export function ShareLinks({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
-      <span className="mr-2 text-[13.5px] font-semibold text-navy">Share this story</span>
+      <span className="mr-2 text-[0.84375rem] font-semibold text-navy">Share this story</span>
       {links.map((l) => (
         <a
           key={l.label}
@@ -28,7 +28,7 @@ export function ShareLinks({ title }: { title: string }) {
           }}
           target={l.label === "Email" ? undefined : "_blank"}
           rel="noopener noreferrer"
-          className="inline-flex min-h-10 items-center border border-[#bcd6e3] px-4 text-[13px] font-semibold text-navy transition-colors hover:border-accent hover:bg-accent hover:text-white"
+          className="inline-flex min-h-10 items-center border border-[#bcd6e3] px-4 text-[0.8125rem] font-semibold text-navy transition-colors hover:border-accent hover:bg-accent hover:text-white"
         >
           {l.label}
         </a>
@@ -40,7 +40,7 @@ export function ShareLinks({ title }: { title: string }) {
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         }}
-        className="inline-flex min-h-10 items-center border border-[#bcd6e3] px-4 text-[13px] font-semibold text-navy transition-colors hover:border-accent hover:bg-accent hover:text-white"
+        className="inline-flex min-h-10 items-center border border-[#bcd6e3] px-4 text-[0.8125rem] font-semibold text-navy transition-colors hover:border-accent hover:bg-accent hover:text-white"
       >
         <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
       </button>

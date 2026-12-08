@@ -74,7 +74,7 @@ export function VideoPlayer({
               <path d="M3 2l21 13L3 28z" fill="currentColor" />
             </svg>
           </span>
-          <span className="absolute bottom-4 left-5 right-5 text-left text-[14px] font-semibold text-white">
+          <span className="absolute bottom-4 left-5 right-5 text-left text-[0.875rem] font-semibold text-white">
             Play the video{online.kind === "youtube" ? " (YouTube)" : online.kind === "vimeo" ? " (Vimeo)" : " (Facebook)"}
           </span>
         </button>

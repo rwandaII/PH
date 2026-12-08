@@ -22,7 +22,7 @@ export function TopButton() {
       href="#top"
       aria-label="Back to top"
       tabIndex={shown ? 0 : -1}
-      className={`top-button fixed bottom-24 left-5 z-40 flex h-14 w-12 items-center justify-center ${shown ? "is-shown" : ""}`}
+      className={`top-button fixed bottom-5 right-3 z-40 sm:bottom-8 sm:right-6 flex h-14 w-12 items-center justify-center ${shown ? "is-shown" : ""}`}
     >
       <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true" className="drop-wave block">
         <path d="M17 2C17 2 3 19.5 3 29a14 14 0 0 0 28 0C31 19.5 17 2 17 2Z" fill="#0077b6" />

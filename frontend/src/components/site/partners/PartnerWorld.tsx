@@ -357,7 +357,7 @@ export function PartnerWorld({ partners, map = "world" }: { partners: Partner[];
             );
           })}
         </svg>
-        <figcaption className="mt-3 text-center text-[12.5px] text-white/60">{m.caption(partners.length)}</figcaption>
+        <figcaption className="mt-3 text-center text-[0.78125rem] text-white/60">{m.caption(partners.length)}</figcaption>
       </figure>
 
       {/* The cards: a slider, one partner at a time, in step with the map */}
@@ -375,8 +375,8 @@ export function PartnerWorld({ partners, map = "world" }: { partners: Partner[];
         {/* counter, arrows and the timer of the automatic turn */}
         <div className="flex items-center justify-between gap-4">
           <p className="tabular-nums" aria-live={held ? "polite" : "off"}>
-            <span className="font-display text-[40px] font-light leading-none text-white">{String(active + 1).padStart(2, "0")}</span>
-            <span className="text-[14px] font-semibold text-white/50"> / {String(n).padStart(2, "0")}</span>
+            <span className="font-display text-[2.5rem] font-light leading-none text-white">{String(active + 1).padStart(2, "0")}</span>
+            <span className="text-[0.875rem] font-semibold text-white/50"> / {String(n).padStart(2, "0")}</span>
             <span className="sr-only">: {partners[active]?.name}</span>
           </p>
           <div className="flex gap-2">
@@ -440,18 +440,18 @@ export function PartnerWorld({ partners, map = "world" }: { partners: Partner[];
               >
                 <span aria-hidden="true" className="absolute left-0 top-0 h-full w-[3px] bg-[#48cae4]" />
                 <div className="relative flex flex-wrap items-center gap-5 p-5 sm:p-6">
-                  <div className="logo-tile flex h-[78px] w-[132px] flex-none items-center justify-center bg-white p-3 text-[26px] shadow-[0_14px_30px_-18px_rgba(0,0,0,.6)]">
+                  <div className="logo-tile flex h-[78px] w-[132px] flex-none items-center justify-center bg-white p-3 text-[1.625rem] shadow-[0_14px_30px_-18px_rgba(0,0,0,.6)]">
                     <PartnerLogo partner={p} sizes="264px" />
                   </div>
                   <div className="min-w-0 flex-[1_1_220px]">
                     {p.badge && (
-                      <span className={`inline-block px-2.5 py-[3px] text-[11px] font-bold uppercase tracking-[.08em] ${/principal/i.test(p.badge) ? "bg-[#ffd166] text-navy" : "bg-[#48cae4]/20 text-[#90e0ef]"}`}>
+                      <span className={`inline-block px-2.5 py-[3px] text-[0.75rem] font-bold uppercase tracking-[.08em] ${/principal/i.test(p.badge) ? "bg-[#ffd166] text-navy" : "bg-[#48cae4]/20 text-[#90e0ef]"}`}>
                         {p.badge}
                       </span>
                     )}
-                    <h3 className={`text-[19px] font-bold leading-[1.25] text-white ${p.badge ? "mt-1.5" : ""}`}>{p.name}</h3>
+                    <h3 className={`text-[1.1875rem] font-bold leading-[1.25] text-white ${p.badge ? "mt-1.5" : ""}`}>{p.name}</h3>
                     {p.place && (
-                      <p className="mt-1 flex items-center gap-1.5 text-[13px] text-white/70">
+                      <p className="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-white/70">
                         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 flex-none text-[#48cae4]" fill="currentColor">
                           <path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                         </svg>
@@ -461,10 +461,10 @@ export function PartnerWorld({ partners, map = "world" }: { partners: Partner[];
                   </div>
                 </div>
                 <div className="relative px-5 pb-5 sm:px-6 sm:pb-6">
-                  <p className="text-[12px] font-bold uppercase tracking-[.14em] text-[#90e0ef]">Collaboration experience</p>
-                  <p className="mt-2 text-[15px] leading-[1.7] text-white/90">{p.description}</p>
+                  <p className="text-[0.75rem] font-bold uppercase tracking-[.14em] text-[#90e0ef]">Collaboration experience</p>
+                  <p className="mt-2 text-[0.9375rem] leading-[1.7] text-white/90">{p.description}</p>
                   <details className="ref-details mt-4 border-t border-white/15 pt-3">
-                    <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[13.5px] font-semibold text-white hover:text-[#90e0ef]">
+                    <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[0.84375rem] font-semibold text-white hover:text-[#90e0ef]">
                       Partner reference
                       <span aria-hidden="true" className="ref-plus relative h-4 w-4 flex-none" />
                     </summary>
@@ -497,7 +497,7 @@ export function PartnerWorld({ partners, map = "world" }: { partners: Partner[];
                   }}
                   aria-pressed={on}
                   title={p.name}
-                  className={`flex h-11 w-[68px] items-center justify-center bg-white p-1.5 text-[12px] transition-[translate,box-shadow,opacity] duration-300 ${
+                  className={`flex h-11 w-[68px] items-center justify-center bg-white p-1.5 text-[0.75rem] transition-[translate,box-shadow,opacity] duration-300 ${
                     on ? "-translate-y-1 opacity-100 shadow-[0_0_0_3px_#48cae4,0_12px_24px_-12px_rgba(0,0,0,.6)]" : "opacity-60 hover:-translate-y-0.5 hover:opacity-100"
                   }`}
                 >

@@ -15,7 +15,18 @@ export interface PartnerMark {
  * partners' logos in white (or their name when there is no logo yet), one after the other.
  * Clicking it opens the Partners page.
  */
-export function PartnerBadge({ partners, className = "", interval = 3200 }: { partners: PartnerMark[]; className?: string; interval?: number }) {
+export function PartnerBadge({
+  partners,
+  words,
+  className = "",
+  interval = 3200,
+}: {
+  partners: PartnerMark[];
+  /** "In partnership with" and "See our partners" (Dashboard → Pages → Home → Working together). */
+  words: { title: string; link: string };
+  className?: string;
+  interval?: number;
+}) {
   const [current, setCurrent] = useState(0);
   const many = partners.length > 1;
 
@@ -33,10 +44,10 @@ export function PartnerBadge({ partners, className = "", interval = 3200 }: { pa
   return (
     <Link
       href={`/partners#partner-${shown.id}`}
-      aria-label={`In partnership with ${partners.map((p) => p.name).join(", ")}. See our partners`}
+      aria-label={`${words.title} ${partners.map((p) => p.name).join(", ")}. ${words.link}`}
       className={`partner-badge group inline-flex flex-col items-start text-white ${className}`}
     >
-      <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white/65">In partnership with</span>
+      <span className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-white/65">{words.title}</span>
       <span className="relative mt-2 flex h-12 w-[170px] items-center">
         {partners.map((p, i) => (
           <span
@@ -49,7 +60,7 @@ export function PartnerBadge({ partners, className = "", interval = 3200 }: { pa
             {p.logo ? (
               <Img src={p.logo} alt="" sizes="340px" className="max-h-12 max-w-[170px] object-contain object-left opacity-90 brightness-0 invert transition-opacity group-hover:opacity-100" />
             ) : (
-              <span className="text-[15px] font-extrabold leading-[1.15]">{p.name}</span>
+              <span className="text-[0.9375rem] font-extrabold leading-[1.15]">{p.name}</span>
             )}
           </span>
         ))}
@@ -61,7 +72,7 @@ export function PartnerBadge({ partners, className = "", interval = 3200 }: { pa
           ))}
         </span>
       )}
-      <span className="mt-1.5 text-[11px] font-semibold text-white/80 underline-offset-4 group-hover:underline">See our partners</span>
+      <span className="mt-1.5 text-[0.75rem] font-semibold text-white/80 underline-offset-4 group-hover:underline">{words.link}</span>
     </Link>
   );
 }

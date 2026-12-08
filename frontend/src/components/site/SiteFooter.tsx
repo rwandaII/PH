@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { paragraphs, phoneNumbers } from "@/lib/format";
+import type { Words } from "@/lib/page-text";
 import type { SiteInfo } from "@/lib/types";
 import { Facebook, LinkedIn, Pin, Triangle, XLogo } from "./icons";
 import { Logo } from "./Logo";
@@ -7,7 +8,7 @@ import { Logo } from "./Logo";
 const linkClass = "text-white/75 hover:text-white";
 const rowClass = "border-b border-white/30 py-1.5 last:border-0";
 
-export function SiteFooter({ site }: { site: SiteInfo }) {
+export function SiteFooter({ site, words }: { site: SiteInfo; words: Words }) {
   const socials = [
     { href: site.facebookUrl, label: "Facebook", icon: <Facebook /> },
     { href: site.twitterUrl, label: "X (Twitter)", icon: <XLogo /> },
@@ -38,36 +39,34 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           )}
         </div>
 
-        <div className="font-text flex flex-wrap gap-x-[29px] gap-y-10 px-2.5 pt-11 text-[12.5px] leading-[1.45]">
+        <div className="font-text flex flex-wrap gap-x-[29px] gap-y-10 px-2.5 pt-11 text-[0.78125rem] leading-[1.45]">
           <div className="min-w-0 flex-[0_1_422px]">
-            <h2 className="font-sans text-[14px] font-semibold text-white">About us</h2>
+            <h2 className="font-sans text-[0.875rem] font-semibold text-white">{words["layout.footer.aboutHeading"]}</h2>
             {site.tagline && <p className="mt-[18px]">{site.tagline}</p>}
             {about && <p className="mt-3.5">{about}</p>}
             <ul className="mt-10">
-              <li className={rowClass}><Link href="/about" className={linkClass}>About the program</Link></li>
-              <li className={rowClass}><Link href="/team" className={linkClass}>Our team</Link></li>
-              <li className={rowClass}><Link href="/dashboard" className={linkClass}>Staff dashboard</Link></li>
+              <li className={rowClass}><Link href="/about" className={linkClass}>{words["layout.footer.aboutProgram"]}</Link></li>
+              <li className={rowClass}><Link href="/team" className={linkClass}>{words["layout.footer.aboutTeam"]}</Link></li>
             </ul>
           </div>
 
           <div className="min-w-0 flex-[0_1_294px]">
-            <h2 className="font-sans text-[14px] font-semibold text-white">Quick links</h2>
+            <h2 className="font-sans text-[0.875rem] font-semibold text-white">{words["layout.footer.linksHeading"]}</h2>
             <ul className="mt-[18px]">
-              <li className={rowClass}><Link href="/projects" className={linkClass}>Projects</Link></li>
-              <li className={rowClass}><Link href="/news" className={linkClass}>News</Link></li>
-              <li className={rowClass}><Link href="/gallery" className={linkClass}>Photo gallery</Link></li>
-              <li className={rowClass}><Link href="/partners" className={linkClass}>Partners</Link></li>
-              <li className={rowClass}><Link href="/certificates" className={linkClass}>Certificates</Link></li>
-              <li className={rowClass}><Link href="/contact" className={linkClass}>Contact</Link></li>
+              <li className={rowClass}><Link href="/projects" className={linkClass}>{words["layout.footer.projects"]}</Link></li>
+              <li className={rowClass}><Link href="/news" className={linkClass}>{words["layout.footer.news"]}</Link></li>
+              <li className={rowClass}><Link href="/gallery" className={linkClass}>{words["layout.footer.gallery"]}</Link></li>
+              <li className={rowClass}><Link href="/partners" className={linkClass}>{words["layout.footer.partners"]}</Link></li>
+              <li className={rowClass}><Link href="/contact" className={linkClass}>{words["layout.footer.contact"]}</Link></li>
             </ul>
           </div>
 
           <div className="min-w-0 flex-[0_1_236px] sm:ml-auto">
-            <h2 className="font-sans text-[14px] font-semibold text-white">Contact</h2>
+            <h2 className="font-sans text-[0.875rem] font-semibold text-white">{words["layout.footer.contactHeading"]}</h2>
             {(site.address || site.phone || site.location) && (
               <>
-                <p className="mt-[26px] flex items-center gap-2.5 font-sans text-[13px] font-semibold text-white">
-                  <Pin /> Our office
+                <p className="mt-[26px] flex items-center gap-2.5 font-sans text-[0.8125rem] font-semibold text-white">
+                  <Pin /> {words["layout.footer.office"]}
                 </p>
                 <p className="mt-4">
                   {site.location && (
@@ -98,7 +97,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
             )}
             {site.contactEmail && (
               <>
-                <p className="mt-[30px] flex items-center gap-3.5 font-sans text-[13px] font-semibold text-white">
+                <p className="mt-[30px] flex items-center gap-3.5 font-sans text-[0.8125rem] font-semibold text-white">
                   <Triangle /> General enquiries
                 </p>
                 <p className="mt-3.5">
@@ -106,7 +105,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
                 </p>
               </>
             )}
-            <p className="mt-[30px] flex items-center gap-3.5 font-sans text-[13px] font-semibold text-white">
+            <p className="mt-[30px] flex items-center gap-3.5 font-sans text-[0.8125rem] font-semibold text-white">
               <Triangle /> Send a message:
             </p>
             <p className="mt-3.5">
@@ -115,9 +114,9 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           </div>
         </div>
       </div>
-      <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-accent px-2.5 py-4 text-[11px] font-semibold text-white">
+      <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-accent px-2.5 py-4 text-[0.75rem] font-semibold text-white">
         <span>© {new Date().getFullYear()} {site.programName}. All Rights Reserved.</span>
-        <span className="font-mono text-[10.5px] font-normal tracking-[0.04em] text-white/55">POWERED by COD RW</span>
+        <span className="font-mono text-[0.75rem] font-normal tracking-[0.04em] text-white/55">POWERED by COD RW</span>
       </div>
     </footer>
   );

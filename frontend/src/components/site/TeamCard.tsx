@@ -33,19 +33,19 @@ export function TeamCard({ member, label }: { member: TeamMember; label?: string
         />
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#011a3a]/80 to-transparent" />
         {label && (
-          <span className="absolute left-3 top-3 max-w-[calc(100%-24px)] bg-white/95 px-2.5 py-1 text-[11px] font-semibold leading-[1.25] text-navy shadow-sm">
+          <span className="absolute left-3 top-3 max-w-[calc(100%-24px)] bg-white/95 px-2.5 py-1 text-[0.75rem] font-semibold leading-[1.25] text-navy shadow-sm">
             {label}
           </span>
         )}
-        <span className="absolute inset-x-4 bottom-3.5 flex translate-y-2 items-center justify-between text-[13px] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+        <span className="absolute inset-x-4 bottom-3.5 flex translate-y-2 items-center justify-between text-[0.8125rem] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
           View profile <Chevron size={10} />
         </span>
       </span>
       <span className="relative block px-3 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-4">
         <span aria-hidden="true" className="absolute left-0 top-0 h-[3px] w-full bg-accent" />
         <span aria-hidden="true" className="absolute left-0 top-0 h-[3px] w-0 bg-[#48cae4] transition-[width] duration-500 ease-out group-hover:w-full" />
-        <span className="block text-[14px] sm:text-[16px] font-bold leading-[1.25] text-navy transition-colors group-hover:text-accent">{member.name}</span>
-        <span className="mt-1 block text-[12px] sm:text-[13px] leading-[1.4] text-grey">{member.role}</span>
+        <span className="block text-[0.875rem] sm:text-[1rem] font-bold leading-[1.25] text-navy transition-colors group-hover:text-accent">{member.name}</span>
+        <span className="mt-1 block text-[0.75rem] sm:text-[0.8125rem] leading-[1.4] text-grey">{member.role}</span>
       </span>
     </Link>
   );

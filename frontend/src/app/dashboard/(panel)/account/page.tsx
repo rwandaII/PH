@@ -51,7 +51,7 @@ export default function AccountPage() {
         aria-describedby={fieldErrors[name] ? `p-${name}-error` : undefined}
       />
       {fieldErrors[name] && (
-        <p id={`p-${name}-error`} className="mt-1 text-[13px] text-danger">
+        <p id={`p-${name}-error`} className="mt-1 text-[0.8125rem] text-danger">
           {fieldErrors[name]}
         </p>
       )}

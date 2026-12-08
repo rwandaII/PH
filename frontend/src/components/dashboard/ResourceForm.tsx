@@ -190,7 +190,7 @@ function Field({
           onChange={(e) => onChange(e.target.checked)}
           className="h-5 w-5 accent-[#0077b6]"
         />
-        <span className="text-[14px] font-semibold text-navy">{def.label}</span>
+        <span className="text-[0.875rem] font-semibold text-navy">{def.label}</span>
       </label>
     );
   }
@@ -229,7 +229,7 @@ function Field({
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-[13px] text-danger">
+        <p id={`${id}-error`} className="mt-1 text-[0.8125rem] text-danger">
           {error}
         </p>
       )}

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { TopButton } from "@/components/site/TopButton";
-import { getPublicOr, getSite } from "@/lib/server-api";
+import { getPublicOr, getSite, getWords } from "@/lib/server-api";
+import { pickWords } from "@/lib/page-text";
 import { organizationJsonLd, SHARE_IMAGE } from "@/lib/seo";
 import { lines } from "@/lib/format";
 import type { ServiceRow } from "@/lib/services";
@@ -29,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [site, services] = await Promise.all([getSite(), getPublicOr<ServiceRow[]>("/services", [])]);
+  const [site, services, words] = await Promise.all([getSite(), getPublicOr<ServiceRow[]>("/services", []), getWords()]);
   const jsonLd = organizationJsonLd(site, { services: services.map((s) => s.title), districts: lines(site.coreDistricts, /,/) });
   return (
     <div id="top" className="flex min-h-full flex-1 flex-col">
@@ -41,11 +42,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </a>
       {/* Details search engines read to show the programme (name, logo, address, map, contacts). */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <SiteHeader programName={site.programName} />
+      <SiteHeader programName={site.programName} words={pickWords(words, "layout.menu.")} />
       <main id="main" className="flex-1 overflow-x-clip">
         {children}
       </main>
-      <SiteFooter site={site} />
+      <SiteFooter site={site} words={words} />
       <TopButton />
       <RevealOnScroll />
       <NoCopy />

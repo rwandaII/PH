@@ -5,7 +5,7 @@ import { useState } from "react";
 
 /** Photos the Next.js image optimizer may resize (see images.localPatterns in next.config.ts). */
 const FALLBACK = "/logo/placeholder.jpg";
-const OPTIMIZABLE = /^\/(photos|uploads|certificates|illustrations|logo)\/[^?]+\.(jpe?g|png|webp)$/i;
+const OPTIMIZABLE = /^\/(photos|uploads|illustrations|logo)\/[^?]+\.(jpe?g|png|webp)$/i;
 
 type Props = Omit<React.ImgHTMLAttributes<HTMLImageElement>, "src"> & {
   src?: string | null;

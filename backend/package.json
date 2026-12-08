@@ -12,7 +12,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "db:start": "node scripts/start-db.mjs"
+    "db:start": "node scripts/start-db.mjs",
+    "words:sync": "tsx scripts/sync-page-words.ts"
   },
   "keywords": [],
   "author": "",

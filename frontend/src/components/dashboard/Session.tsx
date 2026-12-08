@@ -56,7 +56,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   if (failed) {
     return (
       <div className="mx-auto max-w-md px-6 py-24 text-center">
-        <p className="font-display text-[24px] text-navy">The dashboard could not load</p>
+        <p className="font-display text-[1.5rem] text-navy">The dashboard could not load</p>
         <p className="mt-3 text-muted">{failed}</p>
       </div>
     );

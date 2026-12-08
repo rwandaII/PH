@@ -415,3 +415,77 @@ Design prototype (canvas): https://claude.ai/artifact/2qEneXKDGJ48QzAt7GwTc9
   Filled with the words it had before (the youth promotion story, button → the story; "RATIONALE" was tried and
   reverted at the user's request) by
   `npx tsx prisma/content/2026-11-22-home-card.ts` (safe to re-run). Backend tests: 54.
+- Page-based dashboard, Home (2026-11-22, branch page-dashboard-home; spec
+  docs/superpowers/specs/2026-11-22-page-based-dashboard-design.md, plan docs/superpowers/plans/2026-11-22-page-based-dashboard-home.md):
+  - Every fixed word on Home is in the database: table page_text (migration 20261122120000_page_text), saved words only;
+    originals live in frontend/src/lib/page-text.ts (57 keys, keep in step with backend/src/lib/page-text.ts, which
+    checks keys, length and placeholders like {total}). GET /api/public/page-text, GET/PUT /api/admin/page-text
+    (null or blank = back to the original). Home reads them with getWords() (cached like the rest).
+  - Dashboard → Pages (tiles; only Home built, others say "Coming soon" + where to edit today) → Home (12 parts in
+    website order, preview + Edit + "See it on the website") → part editor (photo, site text, words, "Use the original
+    words", lists it shows, live preview). Parts: lib/dashboard/home-parts.ts; editor components/dashboard/PartEditor.tsx.
+  - Menu grouped: Website / Lists / Inbox / Settings. "Home page card" is now part 2 (old address redirects).
+  - Not yet: About, Team, Projects, News, Partners, Gallery, Certificates, Contact, top menu/footer; project status
+    labels (Completed/Ongoing) stay in code until the Projects page step. Backend tests: 61.
+- 2026-11-25: Home "Our work" = Water supply, Promotion of hygiene and sanitation, Protection of environment,
+  Human capacity building (project titles + order, and the sentence under the heading). "youth" → "human" in every
+  story, project and the Home card, web addresses included (script prisma/content/2026-11-25-human-and-our-work.ts).
+- 2026-11-25: "What people say about us" moved to the end of Home (just before the footer; dashboard Home part 12).
+  Each comment now shows a small plain initials circle instead of the big ringed badge with a quote bubble.
+- 2026-11-25: "Staff dashboard" link removed from the footer; staff open http://<site>/dashboard/login directly.
+- 2026-11-25: Fonts: Bitter (headings) + Inter (everything else); all text sizes in rem so they follow the browser
+  font-size setting; smallest text raised to 12px; --grey darkened to #646b70 (WCAG AA). Tested 12 pages x 6 widths x
+  100/125/150% text: nothing spills or is cut off. Team: no photos yet, so a plain initials circle (NoPhoto) replaces the
+  logo stand-in (Home team + profile page); the falling drop/splash on profile pictures removed. All 5 news stories
+  removed (backup: backend/backups/2026-11-25-news-before-removal.sql, gitignored); News menu/page stay, page says
+  "News is coming soon"; Home "Our stories" half hides while there is no story. Home card = program summary
+  (prisma/content/2026-11-25-home-card-summary.ts). Top button moved to bottom-right. Hosting guide:
+  https://claude.ai/artifact/VDt2ru23yG3hxSnyRepkpV
+- 2026-11-25 (later): Home hero redesigned: full-width slide photo shaded deep blue from the left, Bitter heading as one
+  sentence, white "Read more" button, slide markers with a thin progress line + round arrows at the bottom; the photo
+  card is gone. About: moving dashed strip on the active engagement tab removed; MEAL redrawn as four calm steps on one
+  thin line (ringed letters, icons, no boxes/animation), "Continuous improvement" note; unused meal-*/tab-wave CSS deleted.
+- 2026-11-25 (later): Hero slide counter/markers removed (arrows stay); showing photo slowly zooms (hero-zoom, 8.5 s).
+  Content audit vs the EOI document (Downloads, 21 Nov version): key team table, 6 permanent staff, field team 12,
+  since 2007 all match. Gotcha: Turbopack sometimes misses globals.css changes written by scripts on OneDrive;
+  make a normal edit to the file (or restart dev) and check the served CSS.
+- 2026-11-25 (later): Dashboard → Pages now covers EVERY page (About, Our team, Projects, News, Partners, Gallery,
+  Certificates, Contact, "On every page" = top menu + footer), each with its parts in website order (lib/dashboard/site-pages.ts).
+  A part editor (components/dashboard/PagePartEditor.tsx) shows the part's pictures (PlaceCard, saves at once), its site
+  details (About & contact info fields) and its words, plus links to the lists it shows. Words: other pages in
+  lib/words/pages.ts; the document texts in lib/profile.ts are editable automatically (lib/words/profile-words.ts,
+  keys profile.*; pages read them via profileFrom(words)). 304 words in all. Backend keys are generated:
+  `npm run words:sync` in backend/ after adding words (writes src/lib/page-word-keys.ts). Home keeps its own editor.
+- 2026-12-03: Moving water lines removed everywhere (user request): TechLines.tsx, water-lines-light/soft.svg,
+  scripts/water-dots.mjs and the .water-flow CSS deleted; headers, banners, Home, Partners, News, team profile and the
+  dashboard login now show the pictures/blue backgrounds with no lines.
+- 2026-12-03: Content checked against the final EOI document (Downloads\1.docx, Nov 2026); no topics added. Changed only what
+  the document does not say: Home intro, census citation in Where we work, Water supply service summary, Human capacity
+  building text (now the document's "Capacity Building"), and "Marginalised group of people" removed from target groups
+  (not in Table 1). Script prisma/content/2026-12-03-match-eoi-document.ts; old values in backend/backups/2026-12-03-before-eoi-match.json.
+- 2026-12-07: Changes from the owner's screenshots + "Documents for website.docx" (Downloads). Script
+  backend/prisma/content/2026-12-07-website-document.ts (old values in backups/2026-12-07-before-website-document.json):
+  - Home slider = one slide per page (About, Projects, News, Partners, Our team, Gallery, Contact): label, heading,
+    text, button (Read more / View more / Contact us), words home.slider.<page>.*; photo = first picture of that
+    page's header slider not used by an earlier slide. Old featured-project/news slides gone.
+  - Home card title "… at a glance" → "The Hydraulic Program"; "Districts:" → "Intervention areas:". "Main districts"
+    → "Main intervention areas" (About facts band + Where we work box).
+  - About: Who we are = the document's description (6 paragraphs; first one is also the Home intro) with a photo
+    slider (about.portrait, now a slider: who-1..3) instead of the logo; Our mission band fades through
+    about.mission (mission-1..4); general objective in the same font as the specific ones; Where we work = heading +
+    redesigned blue box only (areasText no longer shown); achievements' sentences and capacity paragraphs 2-3
+    removed; Communities in the lead, Accountability/MEAL/Risk, Governance text removed (EngagementTabs,
+    EmblemShowcase, ArchPhoto deleted); org chart kept with the heading "How we are organised" (#structure).
+  - Certificates removed everywhere: page, dashboard list/tile/sidebar, footer link, sitemap, API routes, test,
+    words, picture place, public/certificates. The certificates TABLE is kept (data not deleted).
+  - Team: cards show photo/initials, name, role, expertise, competence (no years in WASH, no degree chip, no water
+    gauge); the expertise paragraph and the "170 years" box removed. Photos from the document: Marie Yvonne
+    INGABIRE, Drocelle MUKANEZA (chosen with the owner), Samson Sylvestre, Claude NTIRENGANYA, Samson NKUNZWENIMANA
+    (frontend/public/photos/team). Profile pages still list years in WASH and degree.
+  - Partners: MISEREOR photo slide (#misereor, place partners.misereor) after the international partners.
+  - Promotion of hygiene and sanitation: cover hygiene-latrine.jpg, hygiene-group.jpg first among its photos.
+  - Backend tests: 57 (certificate tests removed).
+
+### 2026-12-07 (later): team changes
+- Removed Pascal NIRERE and Fidele RWANDANGA NIYORUKUNDO (`prisma/content/2026-12-07-remove-two-team-members.ts`, rows backed up) and the "Different extensionists" card with its words; Home card now says "key technical team of 8".
+- Team photos are now background-free PNG cut-outs (`frontend/public/photos/team/*.png`, made with rembg): Drocelle, Marie Yvonne (new photo from "Photo Yvonne.docx"), Samson Sylvestre, Claude, Samson NKUNZWENIMANA, and Joseph UWIZEYE (new). Set by `prisma/content/2026-12-07-team-photo-cutouts.ts`.

@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Bitter, Montserrat, Open_Sans } from "next/font/google";
+import { Bitter, Inter } from "next/font/google";
 import { SHARE_IMAGE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
+/** Headings: Bitter, a sturdy serif that stays clear at large sizes. */
 const display = Bitter({
   variable: "--font-display",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
-const body = Montserrat({
+/**
+ * Everything else: Inter, designed for reading on screens: tall lower-case letters and open shapes
+ * that stay clear at small sizes. One face for menus, buttons and long text (--font-body and
+ * --font-text both point to it). The subsets cover English, French, Kinyarwanda and most of the
+ * world's Latin, Greek and Cyrillic languages.
+ */
+const body = Inter({
   variable: "--font-body",
-  subsets: ["latin"],
-});
-
-const text = Open_Sans({
-  variable: "--font-text",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "greek", "cyrillic"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -49,7 +53,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the script below adds the "js" class before React loads.
-    <html lang="en" className={`${display.variable} ${body.variable} ${text.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide scroll-reveal elements only when JavaScript can show them again. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

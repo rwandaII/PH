@@ -71,7 +71,7 @@ function PageNavCard({ items, action, compact }: { items: PageNavItem[]; action?
               <a
                 href={`#${item.id}`}
                 aria-current={on ? "location" : undefined}
-                className={`group flex items-center gap-2 ${compact ? "py-[7px]" : "py-[9px]"} text-[13px] leading-[1.3] transition-colors ${on ? "font-semibold text-navy" : "text-[#6f6f6f] hover:text-navy"}`}
+                className={`group flex items-center gap-2 ${compact ? "py-[7px]" : "py-[9px]"} text-[0.8125rem] leading-[1.3] transition-colors ${on ? "font-semibold text-navy" : "text-[#6f6f6f] hover:text-navy"}`}
               >
                 <span
                   aria-hidden="true"
@@ -84,7 +84,7 @@ function PageNavCard({ items, action, compact }: { items: PageNavItem[]; action?
         })}
       </ul>
       {action && (
-        <Link href={action.href} className="mt-3.5 flex items-center gap-3 text-[13px] font-semibold text-accent hover:text-accent-dark">
+        <Link href={action.href} className="mt-3.5 flex items-center gap-3 text-[0.8125rem] font-semibold text-accent hover:text-accent-dark">
           <Chevron size={10} /> {action.label}
         </Link>
       )}

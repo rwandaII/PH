@@ -83,7 +83,7 @@ export function PhotoViewer({
       {open !== null && (
         <div role="dialog" aria-modal="true" aria-label={`${label}, photo ${open + 1} of ${photos.length}`} className="fixed inset-0 z-[60] flex flex-col bg-[#00142f] text-white">
           <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <p className="min-w-0 truncate text-[13.5px]">
+            <p className="min-w-0 truncate text-[0.84375rem]">
               <span className="font-semibold">{label}</span>
               <span className="ml-3 text-white/70">
                 {open + 1} / {photos.length}

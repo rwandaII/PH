@@ -6,9 +6,10 @@ import { requireAuth } from '../lib/auth.js';
 import { optionalUrl } from '../lib/crud.js';
 import { kigaliDay, lastDays } from '../lib/analytics.js';
 import { HttpError } from '../lib/errors.js';
+import { pageTextSave, savedWords, saveWords } from '../lib/page-text.js';
 import { refreshAfterChanges } from '../lib/revalidate.js';
 import { imageUpload, publicPath, removeUpload, videoUpload } from '../lib/upload.js';
-import { certificatesRouter, newsRouter, partnersRouter, projectsRouter, servicesRouter, siteImagesRouter, teamRouter } from './resources.js';
+import { newsRouter, partnersRouter, projectsRouter, servicesRouter, siteImagesRouter, teamRouter } from './resources.js';
 
 export const adminRouter = Router();
 adminRouter.use(requireAuth);
@@ -20,7 +21,6 @@ adminRouter.use('/projects', projectsRouter);
 adminRouter.use('/team', teamRouter);
 adminRouter.use('/partners', partnersRouter);
 adminRouter.use('/services', servicesRouter);
-adminRouter.use('/certificates', certificatesRouter);
 adminRouter.use('/site-images', siteImagesRouter);
 
 /* ---------- A story's video file ---------- */
@@ -56,7 +56,7 @@ adminRouter.delete('/news/:id/video', async (req, res) => {
 /* ---------- Dashboard overview ---------- */
 
 adminRouter.get('/stats', async (_req, res) => {
-  const [news, projects, team, partners, unreadMessages, pendingComments, services, certificates, pendingTestimonials] = await Promise.all([
+  const [news, projects, team, partners, unreadMessages, pendingComments, services, pendingTestimonials] = await Promise.all([
     prisma.news.count(),
     prisma.project.count(),
     prisma.teamMember.count(),
@@ -64,10 +64,9 @@ adminRouter.get('/stats', async (_req, res) => {
     prisma.contactMessage.count({ where: { isRead: false } }),
     prisma.newsComment.count({ where: { isApproved: false } }),
     prisma.service.count(),
-    prisma.certificate.count(),
     prisma.testimonial.count({ where: { isApproved: false } }),
   ]);
-  res.json({ news, projects, team, partners, unreadMessages, pendingComments, services, certificates, pendingTestimonials });
+  res.json({ news, projects, team, partners, unreadMessages, pendingComments, services, pendingTestimonials });
 });
 
 /* ---------- Site information (single row) ---------- */
@@ -135,6 +134,17 @@ adminRouter.put('/site', async (req, res) => {
   res.json(
     await prisma.siteInfo.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } }),
   );
+});
+
+/* ---------- Words on the website (Dashboard → Pages) ---------- */
+
+adminRouter.get('/page-text', async (_req, res) => {
+  res.json(await savedWords());
+});
+
+adminRouter.put('/page-text', async (req, res) => {
+  await saveWords(pageTextSave.parse(req.body ?? {}));
+  res.json(await savedWords());
 });
 
 /** The home page card's photo: send an "image" file, or removeImage=true to take it away. */

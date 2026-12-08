@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: Props) {
         <section id="about" className="scroll-mt-6 bg-white">
           <div className="mx-auto grid max-w-[1172px] items-center gap-12 px-4 py-20 lg:grid-cols-2 lg:gap-20 lg:py-[110px]">
             <div>
-              <h2 className="font-display text-[34px] font-normal leading-[1.05] text-navy sm:text-[38px]">About this project</h2>
+              <h2 className="font-display text-[2.125rem] font-normal leading-[1.05] text-navy sm:text-[2.375rem]">About this project</h2>
               <div className="richtext mt-7 max-w-[60ch]" dangerouslySetInnerHTML={{ __html: text }} />
             </div>
             <FramedPhoto src={framedPhoto} label={{ title: STATUS_LABEL[project.status], text: project.location || "Ruhengeri Diocese" }} />
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: Props) {
         {gallery.length > 0 && (
           <section id="photos" className="scroll-mt-6 bg-navy text-white">
             <div className="mx-auto max-w-[1172px] px-4 py-20 lg:py-[96px] lg:pr-[300px]">
-              <h2 className="font-display text-[34px] font-normal leading-[1.05]">Photos from the field</h2>
+              <h2 className="font-display text-[2.125rem] font-normal leading-[1.05]">Photos from the field</h2>
               <div className={`mt-10 grid gap-4 ${gallery.length > 1 ? "sm:grid-cols-2" : ""}`}>
                 {gallery.map((src, i) => (
                   <Img key={src} src={src} alt="" className={`float-card block w-full object-cover ${gallery.length > 2 && i === 0 ? "aspect-[16/9] sm:col-span-2" : "aspect-[4/3]"}`} />
@@ -95,17 +95,17 @@ export default async function ProjectPage({ params }: Props) {
         {others.length > 0 && (
           <section id="more" className="scroll-mt-6 bg-[#3d5468]">
             <div className="mx-auto max-w-[1172px] px-4 py-20 lg:py-[96px] lg:pr-[300px]">
-              <h2 className="font-display text-[34px] font-normal leading-[1.05] text-white">Other projects</h2>
+              <h2 className="font-display text-[2.125rem] font-normal leading-[1.05] text-white">Other projects</h2>
               <ul className="mt-10 grid gap-px bg-[#3d5468] sm:grid-cols-2 xl:grid-cols-3">
                 {others.map((p) => (
                   <li key={p.id} className="lift-card bg-white">
                     <Link href={`/projects/${p.slug}`} className="group flex h-full flex-col px-5 pb-6 pt-6">
-                      <span className="font-display text-[21px] leading-[1.15] text-navy group-hover:text-accent">{p.title}</span>
-                      <span className="mt-4 border-b border-accent pb-2 text-[12.5px] font-semibold text-accent">
+                      <span className="font-display text-[1.3125rem] leading-[1.15] text-navy group-hover:text-accent">{p.title}</span>
+                      <span className="mt-4 border-b border-accent pb-2 text-[0.78125rem] font-semibold text-accent">
                         {STATUS_LABEL[p.status]}, {p.location || "Ruhengeri Diocese"}
                       </span>
-                      {p.summary && <span className="mt-3 text-[13.5px] leading-[1.55] text-grey line-clamp-4">{p.summary}</span>}
-                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[13px] font-semibold text-accent">
+                      {p.summary && <span className="mt-3 text-[0.84375rem] leading-[1.55] text-grey line-clamp-4">{p.summary}</span>}
+                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.8125rem] font-semibold text-accent">
                         Read more <Chevron size={9} />
                       </span>
                     </Link>

@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { wordsFrom, type Words } from "./page-text";
 import type { SiteImageRow } from "./site-images";
 import type { SiteInfo } from "./types";
 
@@ -82,6 +83,11 @@ export const FALLBACK_SITE: SiteInfo = {
   featureButton: "Read more",
   featureLink: "",
 };
+
+/** Every word staff can change on the site: what they saved, else the original (Dashboard → Pages). */
+export async function getWords(): Promise<Words> {
+  return wordsFrom(await getPublicOr<Record<string, string>>("/page-text", {}));
+}
 
 /** Pictures of the picture places (Dashboard → Pictures & sliders). */
 export function getSiteImages(): Promise<SiteImageRow[]> {

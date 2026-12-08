@@ -10,7 +10,7 @@ import { teamHref, type TeamCategory } from "@/lib/team-categories";
  * boxes nobody has been placed in yet stay plain text.
  */
 
-const box = "block border px-3 py-2.5 text-center text-[12.5px] font-semibold leading-[1.25]";
+const box = "block border px-3 py-2.5 text-center text-[0.78125rem] font-semibold leading-[1.25]";
 const top = `${box} border-navy bg-navy text-white`;
 const lead = `${box} border-accent bg-band text-white`;
 const unit = `${box} border-[#c9dcea] bg-white text-navy`;
@@ -34,7 +34,7 @@ function Box({ cat, counts, className, children }: { cat?: TeamCategory; counts:
       className={`${className} group transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-12px_rgba(0,30,70,.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
     >
       {children}
-      <span className="mt-1 block text-[11px] font-normal underline-offset-2 opacity-80 group-hover:underline">
+      <span className="mt-1 block text-[0.75rem] font-normal underline-offset-2 opacity-80 group-hover:underline">
         View {n === 1 ? "1 person" : `${n} people`}
       </span>
     </a>
@@ -76,7 +76,7 @@ export function OrgChart({ counts = {} }: { counts?: Counts }) {
                 <li><Box cat="civil-engineers" counts={counts} className={unit}>Civil engineers</Box></li>
                 <li><Box cat="technical-director" counts={counts} className={unit}>Technical Director</Box></li>
               </ul>
-              <p className="mt-3 text-center text-[12px] text-muted">Under the Technical Director:</p>
+              <p className="mt-3 text-center text-[0.75rem] text-muted">Under the Technical Director:</p>
               <ul className="mt-2 grid grid-cols-2 gap-2">
                 <li><Box cat="site-technicians" counts={counts} className={unit}>Site technicians</Box></li>
                 <li><Box cat="plumbers-masons" counts={counts} className={unit}>Plumbers and masonry workers</Box></li>
@@ -88,7 +88,7 @@ export function OrgChart({ counts = {} }: { counts?: Counts }) {
             <li className="relative lg:pt-6">
               <span aria-hidden="true" className="absolute left-1/2 top-0 hidden h-6 w-[3px] -translate-x-1/2 rounded-full bg-navy lg:block" />
               <Box cat="dorwasa" counts={counts} className={dorwasa}>Managing Director, DORWASA Ltd.</Box>
-              <p className="mt-3 text-center text-[12.5px] leading-[1.5] text-muted">
+              <p className="mt-3 text-center text-[0.78125rem] leading-[1.5] text-muted">
                 DORWASA Ltd. is the company the programme set up to manage community water supply services. It works with the technical team.
               </p>
             </li>
@@ -96,13 +96,13 @@ export function OrgChart({ counts = {} }: { counts?: Counts }) {
         </div>
 
         <div className="mx-auto mt-8 max-w-[340px]">
-          <p className="mb-2 text-center text-[12px] text-muted">The supervisors lead:</p>
+          <p className="mb-2 text-center text-[0.75rem] text-muted">The supervisors lead:</p>
           <Box cat="extensionists" counts={counts} className={green}>10 field extensionists</Box>
           <Down />
           <span className={plain}>Target groups and beneficiaries</span>
         </div>
       </div>
-      <figcaption className="mt-3 text-[12.5px] text-grey">
+      <figcaption className="mt-3 text-[0.78125rem] text-grey">
         Organisational chart of the Hydraulic Programme. Choose a box to see the people who work there.
       </figcaption>
     </figure>

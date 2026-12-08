@@ -72,24 +72,24 @@ export default function MessagesPage() {
                     onClick={() => toggle(m)}
                     className="flex w-full flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-4 text-left hover:bg-[#fafafa]"
                   >
-                    <span className={`text-[14px] ${m.isRead ? "text-ink" : "font-bold text-navy"}`}>{m.name}</span>
-                    <span className="min-w-0 flex-1 truncate text-[14px] text-muted">{m.subject || m.message.slice(0, 90)}</span>
-                    <span className="text-[12.5px] text-grey">{dateTime(m.createdAt)}</span>
+                    <span className={`text-[0.875rem] ${m.isRead ? "text-ink" : "font-bold text-navy"}`}>{m.name}</span>
+                    <span className="min-w-0 flex-1 truncate text-[0.875rem] text-muted">{m.subject || m.message.slice(0, 90)}</span>
+                    <span className="text-[0.78125rem] text-grey">{dateTime(m.createdAt)}</span>
                   </button>
                   {open && (
                     <div className="px-5 pb-5">
-                      <p className="text-[13px] text-muted">
+                      <p className="text-[0.8125rem] text-muted">
                         From <a href={`mailto:${m.email}`} className="font-semibold text-accent hover:underline">{m.email}</a>
                       </p>
-                      <p className="font-text mt-3 whitespace-pre-wrap text-[14.5px] leading-[1.65] text-ink">{m.message}</p>
+                      <p className="font-text mt-3 whitespace-pre-wrap text-[0.90625rem] leading-[1.65] text-ink">{m.message}</p>
                       <div className="mt-4 flex flex-wrap items-center gap-5">
                         <a
                           href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject || "Your message"}`)}`}
-                          className="btn-primary inline-flex min-h-10 items-center px-5 text-[12px] font-semibold"
+                          className="btn-primary inline-flex min-h-10 items-center px-5 text-[0.75rem] font-semibold"
                         >
                           Reply by email
                         </a>
-                        <button type="button" onClick={() => setRead(m, !m.isRead)} className="min-h-9 text-[13px] font-semibold text-navy hover:underline">
+                        <button type="button" onClick={() => setRead(m, !m.isRead)} className="min-h-9 text-[0.8125rem] font-semibold text-navy hover:underline">
                           Mark as {m.isRead ? "unread" : "read"}
                         </button>
                         <ConfirmDelete onConfirm={() => remove(m.id)} />

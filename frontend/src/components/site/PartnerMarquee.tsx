@@ -28,7 +28,7 @@ export function PartnerMarquee({ partners }: { partners: PartnerMark[] }) {
           {p.logo ? (
             <Img src={p.logo} alt={p.name} sizes="400px" className="max-h-[60px] max-w-[200px] object-contain opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
           ) : (
-            <span className="max-w-[200px] text-center text-[17px] font-extrabold leading-[1.2] text-navy/85 group-hover:text-accent">{p.name}</span>
+            <span className="max-w-[200px] text-center text-[1.0625rem] font-extrabold leading-[1.2] text-navy/85 group-hover:text-accent">{p.name}</span>
           )}
         </Link>
       </li>

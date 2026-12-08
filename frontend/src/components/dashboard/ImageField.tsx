@@ -57,7 +57,7 @@ export function ImageField({
           {preview ? (
             <img src={preview} alt="" className="max-h-full max-w-full object-contain" />
           ) : (
-            <span className="text-[12px] text-grey">No image</span>
+            <span className="text-[0.75rem] text-grey">No image</span>
           )}
         </div>
         <div className="flex flex-col items-start gap-2">
@@ -74,14 +74,14 @@ export function ImageField({
             {preview ? "Change image" : "Choose image"}
           </button>
           {preview && (
-            <button type="button" onClick={remove} className="min-h-8 text-[13px] font-semibold text-danger hover:underline">
+            <button type="button" onClick={remove} className="min-h-8 text-[0.8125rem] font-semibold text-danger hover:underline">
               Remove image
             </button>
           )}
           <span className={hintClass}>{hint ?? "JPG, PNG or WEBP, up to 5 MB."}</span>
         </div>
       </div>
-      {message && <p className="mt-1 text-[13px] text-danger">{message}</p>}
+      {message && <p className="mt-1 text-[0.8125rem] text-danger">{message}</p>}
     </div>
   );
 }

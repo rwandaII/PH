@@ -9,12 +9,6 @@ export function formatDate(value: string | null | undefined): string {
   }).format(new Date(value));
 }
 
-/** A calendar date stored without a time (e.g. a certificate's date), shown the same in every time zone. */
-export function formatDay(value: string | null | undefined): string {
-  if (!value) return "";
-  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(value));
-}
-
 /** "+250 788 742 632 / +250 788 621 192" → each number with its tel: link. */
 export function phoneNumbers(phone: string): { label: string; href: string }[] {
   return phone

@@ -7,23 +7,39 @@ import { Logo } from "@/components/site/Logo";
 import { api } from "@/lib/dashboard/api";
 import { useSession } from "./Session";
 
-const NAV = [
-  { href: "/dashboard", label: "Overview" },
-  { href: "/dashboard/statistics", label: "Statistics" },
-  { href: "/dashboard/news", label: "News" },
-  { href: "/dashboard/projects", label: "Projects" },
-  { href: "/dashboard/team", label: "Team members" },
-  { href: "/dashboard/partners", label: "Partners" },
-  { href: "/dashboard/services", label: "Services" },
-  { href: "/dashboard/certificates", label: "Certificates" },
-  { href: "/dashboard/home-card", label: "Home page card" },
-  { href: "/dashboard/pictures", label: "Pictures & sliders" },
-  { href: "/dashboard/site", label: "About & contact info" },
-  { href: "/dashboard/comments", label: "Comments" },
-  { href: "/dashboard/testimonials", label: "What people say" },
-  { href: "/dashboard/messages", label: "Messages" },
-  { href: "/dashboard/admins", label: "Admin accounts" },
-  { href: "/dashboard/account", label: "My password" },
+/** The menu, in groups so staff know where to go: the website page by page, the lists, the inbox, settings. */
+const NAV: { group?: string; items: { href: string; label: string }[] }[] = [
+  { items: [{ href: "/dashboard", label: "Overview" }] },
+  { group: "Website", items: [{ href: "/dashboard/pages", label: "Pages" }] },
+  {
+    group: "Lists",
+    items: [
+      { href: "/dashboard/news", label: "News" },
+      { href: "/dashboard/projects", label: "Projects" },
+      { href: "/dashboard/team", label: "Team members" },
+      { href: "/dashboard/partners", label: "Partners" },
+      { href: "/dashboard/services", label: "Services" },
+      { href: "/dashboard/testimonials", label: "What people say" },
+    ],
+  },
+  {
+    group: "Inbox",
+    items: [
+      { href: "/dashboard/messages", label: "Messages" },
+      { href: "/dashboard/comments", label: "Comments" },
+    ],
+  },
+  {
+    group: "Settings",
+    items: [
+      { href: "/dashboard/statistics", label: "Statistics" },
+      // Until every page they serve is in Pages:
+      { href: "/dashboard/pictures", label: "Pictures & sliders" },
+      { href: "/dashboard/site", label: "About & contact info" },
+      { href: "/dashboard/admins", label: "Admin accounts" },
+      { href: "/dashboard/account", label: "My password" },
+    ],
+  },
 ];
 
 export function Sidebar() {
@@ -48,7 +64,7 @@ export function Sidebar() {
         </Link>
         <button
           type="button"
-          className="min-h-11 px-2 text-[13px] font-semibold lg:hidden"
+          className="min-h-11 px-2 text-[0.8125rem] font-semibold lg:hidden"
           aria-expanded={open}
           aria-controls="dash-nav"
           onClick={() => setOpen((v) => !v)}
@@ -58,8 +74,14 @@ export function Sidebar() {
       </div>
 
       <div id="dash-nav" className={`${open ? "block" : "hidden"} lg:block`}>
-        <nav aria-label="Dashboard" className="mt-2 flex flex-col text-[14px] font-semibold">
-          {NAV.map((item) => {
+        <nav aria-label="Dashboard" className="mt-2 flex flex-col text-[0.875rem] font-semibold">
+          {NAV.map((section) => (
+            <div key={section.group ?? "top"} className={section.group ? "mt-4" : ""}>
+              {section.group && (
+                <p className="px-5 pb-1 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/45">{section.group}</p>
+              )}
+              <div className="flex flex-col">
+          {section.items.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
@@ -73,20 +95,23 @@ export function Sidebar() {
               >
                 {item.label}
                 {item.href === "/dashboard/messages" && unread > 0 && (
-                  <span className="bg-accent px-2 py-px text-[11px] font-bold text-white">{unread} new</span>
+                  <span className="bg-accent px-2 py-px text-[0.75rem] font-bold text-white">{unread} new</span>
                 )}
                 {item.href === "/dashboard/testimonials" && pendingTestimonials > 0 && (
-                  <span className="bg-accent px-2 py-px text-[11px] font-bold text-white">{pendingTestimonials} waiting</span>
+                  <span className="bg-accent px-2 py-px text-[0.75rem] font-bold text-white">{pendingTestimonials} waiting</span>
                 )}
                 {item.href === "/dashboard/comments" && pendingComments > 0 && (
-                  <span className="bg-accent px-2 py-px text-[11px] font-bold text-white">{pendingComments} waiting</span>
+                  <span className="bg-accent px-2 py-px text-[0.75rem] font-bold text-white">{pendingComments} waiting</span>
                 )}
               </Link>
             );
           })}
+              </div>
+            </div>
+          ))}
         </nav>
 
-        <div className="mx-5 mt-8 border-t border-white/15 pb-6 pt-4 text-[13px] text-white/70">
+        <div className="mx-5 mt-8 border-t border-white/15 pb-6 pt-4 text-[0.8125rem] text-white/70">
           <p className="font-semibold text-white">{admin.name}</p>
           <p className="truncate">{admin.email}</p>
           <div className="mt-3 flex items-center gap-5">

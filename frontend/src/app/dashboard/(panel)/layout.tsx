@@ -12,7 +12,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           <main className="flex-1 px-4 py-10 sm:px-8 lg:px-10">
             <div className="mx-auto max-w-[1080px]">{children}</div>
           </main>
-          <div className="bg-accent px-4 py-2.5 text-[11px] font-semibold text-white">Hydraulic Program · Staff dashboard</div>
+          <div className="bg-accent px-4 py-2.5 text-[0.75rem] font-semibold text-white">Hydraulic Program · Staff dashboard</div>
         </div>
       </div>
     </SessionProvider>

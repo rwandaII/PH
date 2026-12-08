@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { prisma } from '../db.js';
 import { isBot, kigaliDay, visitorCode } from '../lib/analytics.js';
 import { HttpError } from '../lib/errors.js';
+import { savedWords } from '../lib/page-text.js';
 
 export const publicRouter = Router();
 
@@ -30,6 +31,11 @@ const projectListSelect = {
   location: true,
   status: true,
 } as const;
+
+/** Words staff changed on the website; every other word shows its original. */
+publicRouter.get('/page-text', async (_req, res) => {
+  res.json(await savedWords());
+});
 
 publicRouter.get('/site', async (_req, res) => {
   res.json(await getSite());
@@ -239,16 +245,6 @@ publicRouter.post('/track', trackLimiter, async (req, res) => {
 
 publicRouter.get('/services', async (_req, res) => {
   res.json(await prisma.service.findMany({ orderBy: [{ sortOrder: 'asc' }, { title: 'asc' }] }));
-});
-
-publicRouter.get('/certificates', async (_req, res) => {
-  res.json(
-    await prisma.certificate.findMany({
-      where: { isPublished: true },
-      orderBy: [{ sortOrder: 'asc' }, { issuedOn: 'desc' }, { createdAt: 'desc' }],
-      select: { id: true, title: true, kind: true, issuer: true, issuedOn: true, description: true, image: true },
-    }),
-  );
 });
 
 publicRouter.get('/site-images', async (_req, res) => {

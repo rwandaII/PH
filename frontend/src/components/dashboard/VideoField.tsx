@@ -99,7 +99,7 @@ export function VideoField({
     <div>
       <p className={labelClass}>{label}</p>
       {!uploadUrl ? (
-        <p className="mt-2 border border-dashed border-line bg-mist px-4 py-4 text-[13.5px] text-muted">
+        <p className="mt-2 border border-dashed border-line bg-mist px-4 py-4 text-[0.84375rem] text-muted">
           Save the story first; then you can upload a video here.
         </p>
       ) : (
@@ -109,7 +109,7 @@ export function VideoField({
           )}
           {progress !== null && (
             <div>
-              <div className="flex items-center justify-between text-[13px] font-semibold text-navy">
+              <div className="flex items-center justify-between text-[0.8125rem] font-semibold text-navy">
                 <span>Uploading the video… {progress}%</span>
                 <button type="button" onClick={() => xhr.current?.abort()} className="min-h-9 px-2 text-danger hover:underline">
                   Cancel
@@ -137,12 +137,12 @@ export function VideoField({
               type="button"
               disabled={progress !== null}
               onClick={() => input.current?.click()}
-              className="btn-primary inline-flex min-h-11 items-center gap-2 px-5 text-[13.5px] font-semibold disabled:opacity-60"
+              className="btn-primary inline-flex min-h-11 items-center gap-2 px-5 text-[0.84375rem] font-semibold disabled:opacity-60"
             >
               {current ? "Replace the video" : "Upload a video"}
             </button>
             {current && progress === null && (
-              <button type="button" onClick={remove} disabled={removing} className="min-h-11 px-2 text-[13.5px] font-semibold text-danger hover:underline disabled:opacity-60">
+              <button type="button" onClick={remove} disabled={removing} className="min-h-11 px-2 text-[0.84375rem] font-semibold text-danger hover:underline disabled:opacity-60">
                 {removing ? "Removing…" : "Remove the video"}
               </button>
             )}
@@ -151,7 +151,7 @@ export function VideoField({
       )}
       {hint && <p className={hintClass}>{hint}</p>}
       {error && (
-        <p role="alert" className="mt-1 text-[13px] text-danger">
+        <p role="alert" className="mt-1 text-[0.8125rem] text-danger">
           {error}
         </p>
       )}

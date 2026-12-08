@@ -11,13 +11,14 @@ export const PLACEHOLDER = "/logo/placeholder.jpg";
 export type PlaceKey =
   | "about.header"
   | "about.portrait"
+  | "about.mission"
   | "team.header"
   | "projects.header"
   | "news.header"
   | "gallery.header"
   | "partners.header"
+  | "partners.misereor"
   | "contact.header"
-  | "certificates.header"
   | "home.services"
   | "home.partners"
   | "home.stories";
@@ -36,13 +37,14 @@ export interface Place {
 
 export const PLACES: Place[] = [
   { key: "about.header", page: "About", label: "Header slider", kind: "slider", href: "/about", hint: "Wide landscape photos work best. They fade from one to the next at the top of the About page." },
-  { key: "about.portrait", page: "About", label: "Portrait in “Who we are”", kind: "single", href: "/about", hint: "A person standing, ideally on a plain or removed background (PNG), stands in front of a blue arch." },
+  { key: "about.portrait", page: "About", label: "Pictures in “Who we are”", kind: "slider", href: "/about", hint: "Photos of the work beside the description. They fade from one to the next." },
+  { key: "about.mission", page: "About", label: "Pictures in “Our mission”", kind: "slider", href: "/about#mission", hint: "Photos beside the mission and vision. They fade from one to the next." },
   { key: "projects.header", page: "Projects", label: "Header slider", kind: "slider", href: "/projects", hint: "Photos of the water systems, tanks and works." },
   { key: "news.header", page: "News", label: "Header slider (behind the latest story)", kind: "slider", href: "/news", hint: "Leave empty to use the photos of the latest stories." },
   { key: "team.header", page: "Our team", label: "Header slider", kind: "slider", href: "/team", hint: "Photos of the team at work: trainings, meetings, visits." },
   { key: "gallery.header", page: "Gallery", label: "Header slider", kind: "slider", href: "/gallery", hint: "Leave empty to use photos from the gallery itself." },
   { key: "partners.header", page: "Partners", label: "Header slider", kind: "slider", href: "/partners", hint: "Photos with partners, visitors and communities." },
-  { key: "certificates.header", page: "Certificates", label: "Header slider", kind: "slider", href: "/certificates", hint: "Any photos that represent the programme." },
+  { key: "partners.misereor", page: "Partners", label: "MISEREOR photo slide", kind: "slider", href: "/partners#misereor", hint: "Photos of the work with MISEREOR, the principal funding partner." },
   { key: "contact.header", page: "Contact", label: "Header slider", kind: "slider", href: "/contact", hint: "The office, the team or the area where you work." },
   { key: "home.services", page: "Home", label: "Photo beside “Our services”", kind: "single", href: "/", hint: "A tall or square photo of the work." },
   { key: "home.partners", page: "Home", label: "Photo in the partners section", kind: "single", href: "/", hint: "A photo with partners or visitors." },

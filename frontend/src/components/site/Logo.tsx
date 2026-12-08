@@ -4,9 +4,9 @@ import { Img } from "@/components/site/Img";
  * with the name beside it, white on navy. `lg` is the footer version, `sm` the dashboard sidebar.
  */
 const SIZES = {
-  sm: { mark: "h-[40px]", name: "text-[12px]", sub: "text-[10px]" },
-  md: { mark: "h-[50px]", name: "text-[14px]", sub: "text-[11px]" },
-  lg: { mark: "h-[74px]", name: "text-[17px]", sub: "text-[12.5px]" },
+  sm: { mark: "h-[40px]", name: "text-[0.75rem]", sub: "text-[0.75rem]" },
+  md: { mark: "h-[50px]", name: "text-[0.875rem]", sub: "text-[0.75rem]" },
+  lg: { mark: "h-[74px]", name: "text-[1.0625rem]", sub: "text-[0.78125rem]" },
 };
 
 export function Logo({

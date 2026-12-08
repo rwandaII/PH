@@ -6,7 +6,7 @@ import { Chevron } from "./icons";
 
 type FieldErrors = Record<string, string>;
 
-const labelClass = "text-[13px] font-semibold text-navy";
+const labelClass = "text-[0.8125rem] font-semibold text-navy";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -34,9 +34,9 @@ export function ContactForm() {
   if (status === "sent") {
     return (
       <div role="status" className="mt-[30px] border border-[#dcdcdc] border-l-4 border-l-accent px-[22px] py-6">
-        <p className="text-[16px] font-semibold text-navy">Message sent</p>
-        <p className="mt-2 text-[14px] text-muted">Thank you. We will reply by email as soon as we can.</p>
-        <button type="button" className="mt-3.5 min-h-11 text-[12px] font-bold text-accent" onClick={() => setStatus("idle")}>
+        <p className="text-[1rem] font-semibold text-navy">Message sent</p>
+        <p className="mt-2 text-[0.875rem] text-muted">Thank you. We will reply by email as soon as we can.</p>
+        <button type="button" className="mt-3.5 min-h-11 text-[0.75rem] font-bold text-accent" onClick={() => setStatus("idle")}>
           Send another message
         </button>
       </div>
@@ -65,7 +65,7 @@ export function ContactForm() {
           className="field resize-y"
         />
         {fieldErrors.message && (
-          <p id="message-error" className="mt-1 text-[13px] text-danger">
+          <p id="message-error" className="mt-1 text-[0.8125rem] text-danger">
             {fieldErrors.message}
           </p>
         )}
@@ -79,7 +79,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="btn-primary inline-flex min-h-12 items-center gap-4 px-[30px] text-[14px] font-semibold disabled:opacity-60"
+          className="btn-primary inline-flex min-h-12 items-center gap-4 px-[30px] text-[0.875rem] font-semibold disabled:opacity-60"
         >
           <Chevron />
           {status === "sending" ? "Sending…" : "Send message"}
@@ -111,7 +111,7 @@ function Field({
         {...rest}
       />
       {error && (
-        <p id={`${name}-error`} className="mt-1 text-[13px] text-danger">
+        <p id={`${name}-error`} className="mt-1 text-[0.8125rem] text-danger">
           {error}
         </p>
       )}

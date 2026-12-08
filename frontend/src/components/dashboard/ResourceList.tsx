@@ -66,9 +66,9 @@ export function ResourceList({ resource }: { resource: ResourceDef["key"] }) {
             .
           </p>
         ) : (
-          <table className="w-full min-w-[640px] border-collapse text-[14px]">
+          <table className="w-full min-w-[640px] border-collapse text-[0.875rem]">
             <thead>
-              <tr className="text-left text-[13px] font-semibold text-muted">
+              <tr className="text-left text-[0.8125rem] font-semibold text-muted">
                 {def.columns.map((c) => (
                   <th key={c.key} scope="col" className="border-b border-line px-5 py-3.5 font-semibold">
                     {c.kind === "image" ? <span className="sr-only">Image</span> : c.label}
@@ -91,11 +91,11 @@ export function ResourceList({ resource }: { resource: ResourceDef["key"] }) {
                     ))}
                     <td className="whitespace-nowrap px-5 py-3.5 text-right">
                       {live && (
-                        <a href={live} target="_blank" rel="noopener noreferrer" className="mr-4 text-[13px] font-semibold text-muted hover:text-navy">
+                        <a href={live} target="_blank" rel="noopener noreferrer" className="mr-4 text-[0.8125rem] font-semibold text-muted hover:text-navy">
                           View
                         </a>
                       )}
-                      <Link href={`/dashboard/${def.key}/${row.id}`} className="mr-4 text-[13px] font-semibold text-navy hover:underline">
+                      <Link href={`/dashboard/${def.key}/${row.id}`} className="mr-4 text-[0.8125rem] font-semibold text-navy hover:underline">
                         Edit
                       </Link>
                       <ConfirmDelete onConfirm={() => remove(row.id)} />
@@ -129,9 +129,9 @@ function Cell({ kind, value, href }: { kind?: string; value: unknown; href?: str
       );
     case "published":
       return value ? (
-        <span className="inline-block bg-[#e6edf6] px-2.5 py-0.5 text-[12px] font-semibold text-navy">Published</span>
+        <span className="inline-block bg-[#e6edf6] px-2.5 py-0.5 text-[0.75rem] font-semibold text-navy">Published</span>
       ) : (
-        <span className="inline-block bg-[#eef1f4] px-2.5 py-0.5 text-[12px] font-semibold text-[#4a5560]">Draft</span>
+        <span className="inline-block bg-[#eef1f4] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#4a5560]">Draft</span>
       );
     case "date":
       return <span className="text-muted">{formatShortDate(value as string) || "Not yet"}</span>;

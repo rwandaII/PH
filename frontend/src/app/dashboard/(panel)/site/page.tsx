@@ -112,7 +112,7 @@ export default function SiteInfoPage() {
 
           {SECTIONS.map((s) => (
             <fieldset key={s.title} className="grid gap-x-6 gap-y-5 bg-white p-6 sm:grid-cols-2 sm:p-8">
-              <legend className="font-display float-left mb-1 w-full border-b-2 border-accent pb-3 text-[22px] font-medium text-navy sm:col-span-2">
+              <legend className="font-display float-left mb-1 w-full border-b-2 border-accent pb-3 text-[1.375rem] font-medium text-navy sm:col-span-2">
                 {s.title}
               </legend>
               {s.fields.map((f) => {
@@ -141,7 +141,7 @@ export default function SiteInfoPage() {
                       </p>
                     )}
                     {err && (
-                      <p id={`${id}-error`} className="mt-1 text-[13px] text-danger">
+                      <p id={`${id}-error`} className="mt-1 text-[0.8125rem] text-danger">
                         {err}
                       </p>
                     )}

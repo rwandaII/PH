@@ -61,7 +61,7 @@ export default function AdminsPage() {
         <input id={`a-${name}`} name={name} type={type} autoComplete={autoComplete} required className="field" aria-invalid={!!fieldErrors[name]} aria-describedby={fieldErrors[name] ? `a-${name}-error` : undefined} />
       )}
       {fieldErrors[name] && (
-        <p id={`a-${name}-error`} className="mt-1 text-[13px] text-danger">
+        <p id={`a-${name}-error`} className="mt-1 text-[0.8125rem] text-danger">
           {fieldErrors[name]}
         </p>
       )}
@@ -82,9 +82,9 @@ export default function AdminsPage() {
             <Loading />
           </div>
         ) : (
-          <table className="w-full min-w-[560px] border-collapse text-[14px]">
+          <table className="w-full min-w-[560px] border-collapse text-[0.875rem]">
             <thead>
-              <tr className="text-left text-[13px] font-semibold text-muted">
+              <tr className="text-left text-[0.8125rem] font-semibold text-muted">
                 <th scope="col" className="border-b border-line px-5 py-3.5 font-semibold">Name</th>
                 <th scope="col" className="border-b border-line px-5 py-3.5 font-semibold">Email</th>
                 <th scope="col" className="border-b border-line px-5 py-3.5 font-semibold">Added</th>
@@ -95,7 +95,7 @@ export default function AdminsPage() {
               {admins.map((a) => (
                 <tr key={a.id} className="border-b border-[#ececec] last:border-b-0">
                   <td className="px-5 py-3.5 font-semibold text-navy">
-                    {a.name} {a.id === me.id && <span className="ml-1 text-[12px] font-normal text-muted">(you)</span>}
+                    {a.name} {a.id === me.id && <span className="ml-1 text-[0.75rem] font-normal text-muted">(you)</span>}
                   </td>
                   <td className="px-5 py-3.5 text-muted">{a.email}</td>
                   <td className="px-5 py-3.5 text-muted">{formatShortDate(a.createdAt)}</td>
@@ -110,7 +110,7 @@ export default function AdminsPage() {
       </div>
 
       <section aria-labelledby="add-admin" className="mt-10 max-w-[820px]">
-        <h2 id="add-admin" className="font-display border-b-2 border-accent pb-4 text-[26px] font-medium text-navy">
+        <h2 id="add-admin" className="font-display border-b-2 border-accent pb-4 text-[1.625rem] font-medium text-navy">
           Add an admin
         </h2>
         <form onSubmit={add} noValidate className="mt-6 grid gap-x-6 gap-y-5 bg-white p-6 sm:grid-cols-2 sm:p-8">
@@ -118,7 +118,7 @@ export default function AdminsPage() {
           {input("email", "Email", "email", "off")}
           <div className="sm:col-span-2">
             {input("password", "Starting password", "password", "new-password")}
-            <p className="mt-1 text-[12.5px] text-muted">At least 8 characters. Share it privately; they can change it under My password.</p>
+            <p className="mt-1 text-[0.78125rem] text-muted">At least 8 characters. Share it privately; they can change it under My password.</p>
           </div>
           <div className="sm:col-span-2">
             <button type="submit" disabled={busy} className={btnPrimary}>
